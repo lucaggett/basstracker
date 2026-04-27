@@ -23,7 +23,7 @@ def _send_email(to_address, subject, body):
     message = EmailMessage()
     message.set_content(body)
     message['Subject'] = subject
-    message['From'] = "info@diytracker.ch"
+    message['From'] = "info@basstracker.site"
     message['To'] = to_address
 
     context = ssl.create_default_context()
@@ -106,10 +106,10 @@ def remove_user(user_id, email):
 def _send_invite_email(email, token):
     _send_email(
         email,
-        'Set your diytracker.ch password',
-        f"You've been invited to diytracker.ch!\n\n"
+        'Set your basstracker.site password',
+        f"You've been invited to basstracker.site!\n\n"
         f"Set your password using this link (valid for 7 days):\n"
-        f"https://diytracker.ch/set-password/{token}\n\n"
+        f"https://basstracker.site/set-password/{token}\n\n"
         f"If you have any questions, contact Luc at luc@aggett.com"
     )
 
@@ -180,7 +180,7 @@ def edit_user():
 
 def main():
     while True:
-        print("\n── diytracker admin ──────────────────")
+        print("\n── basstracker admin ─────────────────")
         print("  1.  List users")
         print("  2.  Add user")
         print("  3.  Edit / delete user")
