@@ -1,0 +1,1151 @@
+# Italian translations for diytracker.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the diytracker project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: diytracker 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-04-23 21:01+0200\n"
+"PO-Revision-Date: 2026-04-22 12:23+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: it\n"
+"Language-Team: it <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: forms.py:67 forms.py:94 templates/event_queue.html:89
+msgid "Event Name"
+msgstr "Nome evento"
+
+#: forms.py:68 forms.py:95
+msgid "Event Date"
+msgstr "Data evento"
+
+#: forms.py:69 forms.py:96 templates/edit_event.html:53
+#: templates/edit_event.html:238 templates/edit_event.html:240
+#: templates/submit_event.html:51 templates/submit_event.html:216
+#: templates/submit_event.html:218
+msgid "End Date"
+msgstr "Data di fine"
+
+#: forms.py:70 forms.py:97
+msgid "Festival"
+msgstr "Festival"
+
+#: forms.py:71 forms.py:98
+msgid "Doors Open Time"
+msgstr "Apertura porte"
+
+#: forms.py:72 forms.py:99 templates/calendar.html:90
+#: templates/calendar.html:202 templates/event_queue.html:101
+msgid "Genre"
+msgstr "Genere"
+
+#: forms.py:73 forms.py:100 templates/calendar.html:91
+#: templates/event_queue.html:105
+msgid "Acts"
+msgstr "Artisti"
+
+#: forms.py:74 forms.py:101 templates/edit_event.html:137
+msgid "Flyer"
+msgstr "Volantino"
+
+#: forms.py:77 forms.py:104 templates/event_queue.html:125
+msgid "Ticket Price"
+msgstr "Prezzo biglietto"
+
+#: forms.py:78 forms.py:105
+msgid "Ticket Link"
+msgstr "Link biglietti"
+
+#: forms.py:81 forms.py:108 templates/admin.html:79 templates/calendar.html:87
+#: templates/edit_venue.html:8 templates/event_queue.html:49
+msgid "Venue"
+msgstr "Locale"
+
+#: forms.py:85 forms.py:112 forms.py:135 templates/event_queue.html:109
+msgid "Venue Name"
+msgstr "Nome locale"
+
+#: forms.py:86 forms.py:113 forms.py:136
+msgid "Venue Address"
+msgstr "Indirizzo locale"
+
+#: forms.py:87 forms.py:114 forms.py:137 templates/event_queue.html:113
+#: templates/venues.html:40
+msgid "City"
+msgstr "Città"
+
+#: forms.py:88 forms.py:115 forms.py:138 templates/calendar.html:201
+#: templates/venues.html:41
+msgid "Canton"
+msgstr "Cantone"
+
+#: forms.py:89 forms.py:116 forms.py:139 templates/venues.html:42
+msgid "ZIP Code"
+msgstr "CAP"
+
+#: forms.py:90 forms.py:117 forms.py:140
+msgid "Coordinates"
+msgstr "Coordinate"
+
+#: forms.py:121 forms.py:201
+msgid "Email"
+msgstr "E-mail"
+
+#: forms.py:122 forms.py:130
+msgid "Password"
+msgstr "Password"
+
+#: forms.py:131
+msgid "Confirm Password"
+msgstr "Conferma password"
+
+#: forms.py:162 templates/venue_accessibility.html:71
+msgid "Step-free entrance"
+msgstr "Ingresso senza barriere"
+
+#: forms.py:163
+msgid "Entrance notes"
+msgstr "Note sull'ingresso"
+
+#: forms.py:164 templates/venue_accessibility.html:72
+msgid "Step-free throughout interior"
+msgstr "Interni completamente privi di barriere"
+
+#: forms.py:165 templates/venue_accessibility.html:73
+msgid "Accessible toilet"
+msgstr "Bagno accessibile"
+
+#: forms.py:166
+msgid "Toilet notes"
+msgstr "Note sul bagno"
+
+#: forms.py:167 templates/venue_accessibility.html:76
+msgid "Dedicated wheelchair spaces"
+msgstr "Posti riservati alle sedie a rotelle"
+
+#: forms.py:168
+msgid "Number of wheelchair spaces"
+msgstr "Numero di posti per sedie a rotelle"
+
+#: forms.py:169 templates/venue_accessibility.html:83
+msgid "Floor surface"
+msgstr "Tipo di pavimento"
+
+#: forms.py:172 templates/venue_accessibility.html:93
+msgid "Strobe / flashing lights"
+msgstr "Stroboscopio / luci lampeggianti"
+
+#: forms.py:173
+msgid "Warning given before strobes"
+msgstr "Avviso prima degli stroboscopi"
+
+#: forms.py:174 templates/venue_accessibility.html:95
+msgid "Smoke / haze machines"
+msgstr "Macchine per fumo / nebbia"
+
+#: forms.py:175 templates/venue_accessibility.html:96
+msgid "Typical sound level"
+msgstr "Livello sonoro tipico"
+
+#: forms.py:176
+msgid "Quiet / low-stimulation room available"
+msgstr "Stanza silenziosa / a bassa stimolazione disponibile"
+
+#: forms.py:177
+msgid "Free earplugs provided"
+msgstr "Tappi per le orecchie gratuiti disponibili"
+
+#: forms.py:178
+msgid "Sensory-friendly events / nights"
+msgstr "Serate / eventi sensorialmente accessibili"
+
+#: forms.py:181
+msgid "Hearing loop (induction loop)"
+msgstr "Anello magnetico (loop di induzione)"
+
+#: forms.py:182
+msgid "Sign language interpretation at events"
+msgstr "Interpretazione in lingua dei segni agli eventi"
+
+#: forms.py:185 templates/venue_accessibility.html:112
+msgid "Refrigerator for medication"
+msgstr "Frigorifero per farmaci"
+
+#: forms.py:186
+#, fuzzy
+msgid "First aid kit on site"
+msgstr "Kit di primo soccorso in loco"
+
+#: forms.py:187
+msgid "AED (defibrillator) on site"
+msgstr "DAE (defibrillatore) in loco"
+
+#: forms.py:190 templates/venue_accessibility.html:125
+msgid "Accessible parking"
+msgstr "Parcheggio accessibile"
+
+#: forms.py:191
+msgid "Public transport access"
+msgstr "Accesso ai trasporti pubblici"
+
+#: forms.py:192 templates/venue_accessibility.html:132
+msgid "Gender-neutral toilets"
+msgstr "Bagni neutri"
+
+#: forms.py:193
+msgid "Rest / seating areas inside"
+msgstr "Zone di riposo / sedute all'interno"
+
+#: forms.py:194
+msgid "Guide dogs & assistance animals welcome"
+msgstr "Cani guida e animali di assistenza benvenuti"
+
+#: forms.py:195
+msgid "Quiet / alternative entrance option"
+msgstr "Ingresso alternativo / tranquillo disponibile"
+
+#: forms.py:196
+msgid "Additional accessibility notes"
+msgstr "Note aggiuntive sull'accessibilità"
+
+#: forms.py:200 templates/admin.html:77 templates/venues.html:39
+msgid "Name"
+msgstr "Nome"
+
+#: forms.py:202
+msgid "Message"
+msgstr "Messaggio"
+
+#: templates/_partials/header_public.html:16 templates/about.html:3
+msgid "About"
+msgstr "Info"
+
+#: templates/about.html:4
+msgid "What diytracker.ch is — and how you can contribute."
+msgstr "Cos'è diytracker.ch — e come puoi contribuire."
+
+#: templates/about.html:10
+msgid "What this is"
+msgstr "Di cosa si tratta"
+
+#: templates/about.html:11
+msgid "ABOUT"
+msgstr "INFO"
+
+#: templates/about.html:15
+msgid ""
+"diytracker.ch is a non-commercial event calendar for DIY, rock, metal and"
+" punk concerts in Switzerland."
+msgstr ""
+"diytracker.ch è un calendario eventi non commerciale per concerti DIY, "
+"rock, metal e punk in Svizzera."
+
+#: templates/about.html:21
+msgid "Contribute"
+msgstr "Collaborare"
+
+#: templates/about.html:23
+msgid ""
+"The site is maintained by hand. We welcome new contributors — tell us "
+"briefly who you are and how you would like to help."
+msgstr ""
+"Il sito è curato a mano. Diamo il benvenuto a nuovi collaboratori — "
+"raccontaci brevemente chi sei e come vorresti aiutare."
+
+#: templates/about.html:40
+msgid "First and last name"
+msgstr "Nome e cognome"
+
+#: templates/about.html:48
+msgid "you@example.com"
+msgstr "tu@esempio.ch"
+
+#: templates/about.html:56
+msgid "What do you do, what would you like to contribute?"
+msgstr "Cosa fai, cosa vorresti contribuire?"
+
+#: templates/about.html:64
+msgid "Send"
+msgstr "Invia"
+
+#: templates/accessibility_form.html:3 templates/venue_accessibility.html:3
+msgid "Accessibility"
+msgstr "Accessibilità"
+
+#: templates/accessibility_form.html:14 templates/venue_accessibility.html:47
+msgid "Accessibility information"
+msgstr "Informazioni sull'accessibilità"
+
+#: templates/accessibility_form.html:18 templates/venue_accessibility.html:62
+msgid "Last updated"
+msgstr "Ultimo aggiornamento"
+
+#: templates/accessibility_form.html:22
+msgid ""
+"Please fill in as much as you know. Leave fields blank if you are unsure "
+"— partial information is still helpful."
+msgstr ""
+"Compila tutto ciò che sai. Lascia i campi vuoti se non sei sicuro/a — "
+"anche le informazioni parziali sono utili."
+
+#: templates/accessibility_form.html:26 templates/edit_event.html:21
+#: templates/edit_venue.html:16 templates/submit_event.html:18
+msgid "Validation"
+msgstr "Validazione"
+
+#: templates/accessibility_form.html:41 templates/venue_accessibility.html:70
+msgid "Mobility & Wheelchair"
+msgstr "Mobilità & sedia a rotelle"
+
+#: templates/accessibility_form.html:50
+msgid "e.g. ramp at side entrance, ask staff"
+msgstr "es. rampa all'ingresso laterale, chiedere al personale"
+
+#: templates/accessibility_form.html:65
+msgid "e.g. located near main bar, key required from staff"
+msgstr "es. vicino al bar principale, chiave disponibile presso il personale"
+
+#: templates/accessibility_form.html:85 templates/venue_accessibility.html:92
+msgid "Sensory, Epilepsy & Autism"
+msgstr "Sensoriale, epilessia & autismo"
+
+#: templates/accessibility_form.html:94
+msgid "Is a verbal or visual warning given before strobes are used?"
+msgstr "Viene dato un avviso verbale o visivo prima dell'uso degli stroboscopi?"
+
+#: templates/accessibility_form.html:110
+msgid "A calm room away from the main space where people can decompress"
+msgstr ""
+"Una stanza tranquilla lontana dall'area principale dove le persone "
+"possono rilassarsi"
+
+#: templates/accessibility_form.html:121
+msgid "Events with reduced lights, lower volume, and a relaxed atmosphere"
+msgstr "Serate con luci ridotte, volume più basso e atmosfera rilassata"
+
+#: templates/accessibility_form.html:126 templates/venue_accessibility.html:104
+msgid "Hearing"
+msgstr "Udito"
+
+#: templates/accessibility_form.html:130
+msgid "An induction loop that transmits sound directly to hearing aids"
+msgstr ""
+"Un loop di induzione che trasmette il suono direttamente agli apparecchi "
+"acustici"
+
+#: templates/accessibility_form.html:140 templates/venue_accessibility.html:111
+msgid "Medical"
+msgstr "Medico"
+
+#: templates/accessibility_form.html:144
+msgid "For insulin, EpiPens, or other temperature-sensitive medication"
+msgstr "Per insulina, EpiPen o altri farmaci sensibili alla temperatura"
+
+#: templates/accessibility_form.html:155
+msgid "Automated External Defibrillator"
+msgstr "Defibrillatore automatico esterno"
+
+#: templates/accessibility_form.html:160 templates/venue_accessibility.html:124
+msgid "General & Social"
+msgstr "Generale & sociale"
+
+#: templates/accessibility_form.html:169
+msgid "e.g. 50 m to tram stop, level access from platform"
+msgstr "es. 50 m dalla fermata del tram, accesso pianeggiante dalla banchina"
+
+#: templates/accessibility_form.html:179
+msgid "Seating available for people who cannot stand for long periods"
+msgstr "Posti a sedere per persone che non possono stare in piedi a lungo"
+
+#: templates/accessibility_form.html:190
+msgid "An alternative entrance that avoids crowded queues or loud lobby areas"
+msgstr "Un ingresso alternativo che evita code affollate o zone d'accesso rumorose"
+
+#: templates/accessibility_form.html:196
+msgid "Anything else visitors with disabilities should know"
+msgstr "Qualsiasi altra informazione utile per i visitatori con disabilità"
+
+#: templates/accessibility_form.html:201
+msgid "Save accessibility info"
+msgstr "Salva le informazioni sull'accessibilità"
+
+#: templates/_partials/header_public.html:11
+#: templates/_partials/nav_admin.html:6 templates/admin.html:3
+msgid "Admin"
+msgstr "Admin"
+
+#: templates/admin.html:8 templates/venues.html:28
+msgid "Admin console"
+msgstr "Console admin"
+
+#: templates/admin.html:9
+msgid "MANAGE EVENTS"
+msgstr "GESTISCI EVENTI"
+
+#: templates/admin.html:11 templates/event_queue.html:38
+msgid "events"
+msgstr "eventi"
+
+#: templates/admin.html:11 templates/event_queue.html:38
+msgid "event"
+msgstr "evento"
+
+#: templates/admin.html:11
+msgid "live"
+msgstr "online"
+
+#: templates/admin.html:21
+msgid "Scraping in progress…"
+msgstr "Raccolta in corso…"
+
+#: templates/admin.html:26
+msgid "Auto-scrape once per hour."
+msgstr "Raccolta automatica ogni ora."
+
+#: templates/admin.html:29
+msgid "Last:"
+msgstr "Ultima:"
+
+#: templates/admin.html:34
+msgid "Next:"
+msgstr "Prossima:"
+
+#: templates/admin.html:40
+msgid "No scrape recorded yet."
+msgstr "Ancora nessuna raccolta registrata."
+
+#: templates/admin.html:43
+msgid "Drop us a line if an immediate scrape is needed."
+msgstr "Scrivici se serve una raccolta immediata."
+
+#: templates/_partials/nav_admin.html:7 templates/admin.html:49
+#: templates/venues.html:3
+#, fuzzy
+msgid "Venues"
+msgstr "Locali"
+
+#: templates/admin.html:54
+msgid "Export Excel"
+msgstr "Esporta Excel"
+
+#: templates/admin.html:59
+msgid "Week of"
+msgstr "Settimana del"
+
+#: templates/admin.html:65
+msgid "Weekly Image"
+msgstr "Immagine settimanale"
+
+#: templates/admin.html:76 templates/venues.html:38
+msgid "ID"
+msgstr "ID"
+
+#: templates/admin.html:78 templates/calendar.html:86
+#: templates/event_queue.html:47
+msgid "Date"
+msgstr "Data"
+
+#: templates/admin.html:80 templates/event_queue.html:51
+#: templates/venues.html:45
+msgid "Actions"
+msgstr "Azioni"
+
+#: templates/admin.html:92 templates/event_queue.html:78
+#: templates/venues.html:68
+msgid "Edit"
+msgstr "Modifica"
+
+#: templates/admin.html:97
+msgid "Delete this event?"
+msgstr "Eliminare questo evento?"
+
+#: templates/admin.html:97 templates/venues.html:79 templates/venues.html:85
+msgid "Delete"
+msgstr "Elimina"
+
+#: templates/admin.html:123
+msgid "Scrape complete — reloading…"
+msgstr "Raccolta completata — ricarico…"
+
+#: templates/admin.html:127
+msgid "Scraping…"
+msgstr "Raccolta…"
+
+#: templates/admin.html:133
+msgid "left"
+msgstr "rimanenti"
+
+#: templates/calendar.html:3
+msgid "diytracker.ch · Swiss DIY concerts"
+msgstr "diytracker.ch · Concerti DIY svizzeri"
+
+#: templates/calendar.html:4
+msgid ""
+"DIY event tracker for Switzerland — concerts, festivals and underground "
+"shows."
+msgstr "Agenda eventi DIY per la Svizzera — concerti, festival e show underground."
+
+#: templates/calendar.html:34
+msgid "TODAY"
+msgstr "OGGI"
+
+#: templates/calendar.html:88
+msgid "Address"
+msgstr "Indirizzo"
+
+#: templates/calendar.html:89
+msgid "Location"
+msgstr "Luogo"
+
+#: templates/calendar.html:92
+msgid "Price"
+msgstr "Prezzo"
+
+#: templates/calendar.html:95
+msgid "Tickets"
+msgstr "Biglietti"
+
+#: templates/calendar.html:104
+msgid "no events"
+msgstr "nessun evento"
+
+#: templates/calendar.html:116
+msgid "Open filters"
+msgstr "Apri filtri"
+
+#: templates/calendar.html:130
+msgid "FILTER"
+msgstr "FILTRO"
+
+#: templates/calendar.html:136
+msgid "Close"
+msgstr "Chiudi"
+
+#: templates/calendar.html:139
+msgid "Apply"
+msgstr "Applica"
+
+#: templates/calendar.html:203
+msgid "Tags"
+msgstr "Tag"
+
+#: templates/edit_event.html:3
+msgid "Edit Event"
+msgstr "Modifica evento"
+
+#: templates/edit_event.html:13 templates/event_queue.html:48
+msgid "Event"
+msgstr "Evento"
+
+#: templates/edit_event.html:14
+msgid "EDIT EVENT"
+msgstr "MODIFICA EVENTO"
+
+#: templates/edit_event.html:16
+msgid "back"
+msgstr "indietro"
+
+#: templates/edit_event.html:39 templates/submit_event.html:36
+msgid "Event Details"
+msgstr "Dettagli evento"
+
+#: templates/edit_event.html:55 templates/edit_event.html:238
+#: templates/submit_event.html:216
+msgid "(required for festivals)"
+msgstr "(obbligatorio per i festival)"
+
+#: templates/edit_event.html:57 templates/edit_event.html:240
+#: templates/submit_event.html:51 templates/submit_event.html:218
+msgid "(optional)"
+msgstr "(opzionale)"
+
+#: templates/edit_event.html:66 templates/submit_event.html:59
+msgid "Festivals require an end date."
+msgstr "I festival richiedono una data di fine."
+
+#: templates/edit_event.html:77 templates/submit_event.html:70
+msgid "Type a genre and press Enter to add it."
+msgstr "Digita un genere e premi Invio per aggiungerlo."
+
+#: templates/edit_event.html:85 templates/submit_event.html:79
+msgid "Ticket Details"
+msgstr "Dettagli biglietto"
+
+#: templates/edit_event.html:97 templates/submit_event.html:92
+msgid "Venue Details"
+msgstr "Dettagli locale"
+
+#: templates/edit_event.html:100 templates/submit_event.html:95
+msgid "Select Venue"
+msgstr "Seleziona locale"
+
+#: templates/edit_event.html:102 templates/submit_event.html:97
+msgid "New Venue"
+msgstr "Nuovo locale"
+
+#: templates/edit_event.html:143
+msgid "Current:"
+msgstr "Attuale:"
+
+#: templates/edit_event.html:151
+msgid "Update Event"
+msgstr "Aggiorna evento"
+
+#: templates/edit_event.html:154 templates/edit_venue.html:70
+#: templates/event_queue.html:148
+msgid "Cancel"
+msgstr "Annulla"
+
+#: templates/edit_event.html:180 templates/submit_event.html:167
+msgid "Press Enter to add"
+msgstr "Premi Invio per aggiungere"
+
+#: templates/edit_event.html:181 templates/submit_event.html:168
+msgid "Search or type to add genres"
+msgstr "Cerca o digita generi"
+
+#: templates/edit_venue.html:3
+#, fuzzy
+msgid "Edit Venue"
+msgstr "MODIFICA EVENTO"
+
+#: templates/edit_venue.html:9
+#, fuzzy
+msgid "EDIT VENUE"
+msgstr "MODIFICA EVENTO"
+
+#: templates/edit_venue.html:11
+#, fuzzy
+msgid "back to venues"
+msgstr "Torna al calendario"
+
+#: templates/edit_venue.html:67
+#, fuzzy
+msgid "Update Venue"
+msgstr "Aggiorna evento"
+
+#: templates/_partials/nav_admin.html:8 templates/event_queue.html:3
+msgid "Queue"
+msgstr "Coda"
+
+#: templates/event_queue.html:7
+msgid "Scraped event approval"
+msgstr "Approvazione eventi raccolti"
+
+#: templates/event_queue.html:8
+msgid "QUEUE"
+msgstr "CODA"
+
+#: templates/event_queue.html:14
+msgid "From"
+msgstr "Dal"
+
+#: templates/event_queue.html:19
+msgid "To"
+msgstr "Al"
+
+#: templates/event_queue.html:24
+msgid "Source"
+msgstr "Fonte"
+
+#: templates/event_queue.html:26
+msgid "All"
+msgstr "Tutti"
+
+#: templates/event_queue.html:33
+msgid "Filter"
+msgstr "Filtra"
+
+#: templates/event_queue.html:36
+msgid "Reset"
+msgstr "Reimposta"
+
+#: templates/event_queue.html:50
+msgid "Genres"
+msgstr "Generi"
+
+#: templates/event_queue.html:74
+msgid "Approve"
+msgstr "Approva"
+
+#: templates/event_queue.html:93
+msgid "Date (YYYY-MM-DD)"
+msgstr "Data (AAAA-MM-GG)"
+
+#: templates/event_queue.html:97
+msgid "Doors Open (HH:MM)"
+msgstr "Apertura porte (HH:MM)"
+
+#: templates/event_queue.html:117
+msgid "Postal Code"
+msgstr "CAP"
+
+#: templates/event_queue.html:121
+msgid "Street Address"
+msgstr "Indirizzo"
+
+#: templates/event_queue.html:129
+msgid "Ticket URL"
+msgstr "URL biglietti"
+
+#: templates/event_queue.html:133
+msgid "Source URL"
+msgstr "URL sorgente"
+
+#: templates/event_queue.html:137
+msgid "Description"
+msgstr "Descrizione"
+
+#: templates/event_queue.html:144
+msgid "Approve with Changes"
+msgstr "Approva con modifiche"
+
+#: templates/event_queue.html:160
+msgid "No events awaiting approval."
+msgstr "Nessun evento da approvare."
+
+#: templates/_partials/header_public.html:14 templates/login.html:3
+msgid "Login"
+msgstr "Accedi"
+
+#: templates/login.html:11
+msgid "LOGIN"
+msgstr "ACCEDI"
+
+#: templates/login.html:34
+msgid "Log in"
+msgstr "Accedi"
+
+#: templates/set_password.html:3
+msgid "Set password"
+msgstr "Imposta password"
+
+#: templates/set_password.html:11
+msgid "SET PASSWORD"
+msgstr "IMPOSTA PASSWORD"
+
+#: templates/set_password.html:12
+msgid "One time only — log in normally afterwards."
+msgstr "Solo una volta — poi accesso normale."
+
+#: templates/set_password.html:35
+msgid "Save password"
+msgstr "Salva password"
+
+#: templates/submit_event.html:3 templates/submit_event.html:143
+msgid "Submit Event"
+msgstr "Invia evento"
+
+#: templates/submit_event.html:12
+msgid "Manual submission"
+msgstr "Inserimento manuale"
+
+#: templates/submit_event.html:13
+msgid "SUBMIT EVENT"
+msgstr "INVIA EVENTO"
+
+#: templates/submit_event.html:40
+msgid "Enter the event name"
+msgstr "Inserisci il nome dell'evento"
+
+#: templates/submit_event.html:41
+msgid "Optional if Acts are provided."
+msgstr "Opzionale se sono indicati gli artisti."
+
+#: templates/submit_event.html:46
+msgid "Select the event date"
+msgstr "Seleziona la data dell'evento"
+
+#: templates/submit_event.html:53
+msgid "Select the end date"
+msgstr "Seleziona la data di fine"
+
+#: templates/submit_event.html:64
+msgid "Select the doors open time"
+msgstr "Seleziona l'ora di apertura porte"
+
+#: templates/submit_event.html:75
+msgid "List the acts performing"
+msgstr "Elenca gli artisti"
+
+#: templates/submit_event.html:76
+msgid "Optional if Event Name is provided."
+msgstr "Opzionale se è indicato il nome dell'evento."
+
+#: templates/submit_event.html:83
+msgid "Enter the ticket price"
+msgstr "Inserisci il prezzo del biglietto"
+
+#: templates/submit_event.html:88
+msgid "Enter the ticket purchase link"
+msgstr "Inserisci il link per l'acquisto"
+
+#: templates/submit_event.html:89 templates/submit_event.html:109
+#: templates/submit_event.html:131
+msgid "Optional."
+msgstr "Opzionale."
+
+#: templates/submit_event.html:103
+msgid "Enter the venue name"
+msgstr "Inserisci il nome del locale"
+
+#: templates/submit_event.html:108
+msgid "Enter the venue address"
+msgstr "Inserisci l'indirizzo del locale"
+
+#: templates/submit_event.html:115
+msgid "Enter the city"
+msgstr "Inserisci la città"
+
+#: templates/submit_event.html:119
+msgid "Enter ZIP code"
+msgstr "Inserisci il CAP"
+
+#: templates/submit_event.html:130
+msgid "Enter coordinates"
+msgstr "Inserisci le coordinate"
+
+#: templates/submit_event.html:137
+msgid "Optional. JPG or PNG formats only."
+msgstr "Opzionale. Solo formati JPG o PNG."
+
+#: templates/submit_event.html:236
+msgid "Flyer Preview"
+msgstr "Anteprima volantino"
+
+#: templates/submit_event.html:242
+msgid "Please upload a JPG or PNG image."
+msgstr "Carica un'immagine JPG o PNG."
+
+#: templates/venue_accessibility.html:8
+msgid "Yes"
+msgstr "Sì"
+
+#: templates/venue_accessibility.html:9
+#, fuzzy
+msgid "Partial"
+msgstr "Parziale"
+
+#: templates/venue_accessibility.html:10
+msgid "No"
+msgstr "No"
+
+#: templates/venue_accessibility.html:11
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+#: templates/venue_accessibility.html:12
+#, fuzzy
+msgid "Never"
+msgstr "Mai"
+
+#: templates/venue_accessibility.html:13
+msgid "Sometimes"
+msgstr "A volte"
+
+#: templates/venue_accessibility.html:14
+msgid "Regularly"
+msgstr "Regolarmente"
+
+#: templates/venue_accessibility.html:15
+msgid "Always"
+msgstr "Sempre"
+
+#: templates/venue_accessibility.html:16
+msgid "Rarely"
+msgstr "Raramente"
+
+#: templates/venue_accessibility.html:17
+msgid "Flat / smooth"
+msgstr "Piatto / liscio"
+
+#: templates/venue_accessibility.html:18
+msgid "Slight slope"
+msgstr "Leggera pendenza"
+
+#: templates/venue_accessibility.html:19
+#, fuzzy
+msgid "Uneven"
+msgstr "Irregolare"
+
+#: templates/venue_accessibility.html:20
+msgid "Cobblestones / gravel"
+msgstr "Selciato / ghiaia"
+
+#: templates/venue_accessibility.html:21
+msgid "Very loud (120 dB+)"
+msgstr "Molto forte (120 dB+)"
+
+#: templates/venue_accessibility.html:22
+#, fuzzy
+msgid "Loud"
+msgstr "Forte"
+
+#: templates/venue_accessibility.html:23
+#, fuzzy
+msgid "Moderate"
+msgstr "Moderato"
+
+#: templates/venue_accessibility.html:24
+#, fuzzy
+msgid "Varies"
+msgstr "Variabile"
+
+#: templates/venue_accessibility.html:25
+msgid "Ask staff"
+msgstr "Chiedere al personale"
+
+#: templates/venue_accessibility.html:26
+msgid "Nearby"
+msgstr "Nelle vicinanze"
+
+#: templates/venue_accessibility.html:57
+msgid "No accessibility information available yet for this venue."
+msgstr "Nessuna informazione sull'accessibilità disponibile per questo locale."
+
+#: templates/venue_accessibility.html:94
+msgid "Warning before strobes"
+msgstr "Avviso prima degli stroboscopi"
+
+#: templates/venue_accessibility.html:97
+msgid "Quiet / low-stimulation room"
+msgstr "Stanza silenziosa / a bassa stimolazione"
+
+#: templates/venue_accessibility.html:98
+msgid "Free earplugs"
+msgstr "Tappi per le orecchie gratuiti"
+
+#: templates/venue_accessibility.html:99
+msgid "Sensory-friendly events"
+msgstr "Serate sensorialmente accessibili"
+
+#: templates/venue_accessibility.html:105
+msgid "Hearing loop"
+msgstr "Anello magnetico"
+
+#: templates/venue_accessibility.html:106
+msgid "Sign language interpretation"
+msgstr "Interpretazione LIS"
+
+#: templates/venue_accessibility.html:113
+#, fuzzy
+msgid "First aid kit"
+msgstr "Kit di primo soccorso"
+
+#: templates/venue_accessibility.html:114
+msgid "AED (defibrillator)"
+msgstr "DAE (defibrillatore)"
+
+#: templates/venue_accessibility.html:128
+msgid "Public transport"
+msgstr "Trasporti pubblici"
+
+#: templates/venue_accessibility.html:133
+msgid "Rest / seating areas"
+msgstr "Zone di riposo / sedute"
+
+#: templates/venue_accessibility.html:134
+msgid "Guide dogs welcome"
+msgstr "Cani guida benvenuti"
+
+#: templates/venue_accessibility.html:135
+msgid "Quiet / alternative entrance"
+msgstr "Ingresso alternativo / tranquillo"
+
+#: templates/venue_accessibility.html:139
+msgid "Additional notes"
+msgstr "Note aggiuntive"
+
+#: templates/errors/404.html:21 templates/errors/500.html:21
+#: templates/venue_accessibility.html:147
+msgid "Back to calendar"
+msgstr "Torna al calendario"
+
+#: templates/venues.html:9
+msgid "Accessibility form link — share this with the venue"
+msgstr "Link al modulo di accessibilità — da condividere con il locale"
+
+#: templates/venues.html:17 templates/venues.html:18
+msgid "Copy"
+msgstr "Copia"
+
+#: templates/venues.html:29
+#, fuzzy
+msgid "MANAGE VENUES"
+msgstr "GESTISCI LOCALI"
+
+#: templates/venues.html:31
+#, fuzzy
+msgid "venues"
+msgstr "locali"
+
+#: templates/venues.html:43
+#, fuzzy
+msgid "Events"
+msgstr "eventi"
+
+#: templates/venues.html:44
+msgid "Access."
+msgstr "Access."
+
+#: templates/venues.html:60
+msgid "View accessibility info"
+msgstr "Vedi informazioni accessibilità"
+
+#: templates/venues.html:63
+msgid "No accessibility info yet"
+msgstr "Nessuna info accessibilità"
+
+#: templates/venues.html:71
+#, fuzzy
+msgid "Link"
+msgstr "Link"
+
+#: templates/venues.html:77
+#, fuzzy
+msgid "Delete events first"
+msgstr "Seleziona la data dell’evento"
+
+#: templates/venues.html:84
+msgid "Delete venue permanently?"
+msgstr "Eliminare il locale definitivamente?"
+
+#: templates/_partials/footer_public.html:10
+msgid "Underground. Non-commercial. Hand-curated."
+msgstr "Underground. Non commerciale. Curato a mano."
+
+#: templates/_partials/footer_public.html:14
+msgid "Legal"
+msgstr "Note legali"
+
+#: templates/_partials/footer_public.html:16
+msgid "Imprint"
+msgstr "Colofone"
+
+#: templates/_partials/footer_public.html:17
+msgid "Terms"
+msgstr "Condizioni"
+
+#: templates/_partials/footer_public.html:18
+msgid "Privacy"
+msgstr "Privacy"
+
+#: templates/_partials/footer_public.html:22
+msgid "Language"
+msgstr "Lingua"
+
+#: templates/_partials/header_public.html:9
+#: templates/_partials/nav_admin.html:4
+msgid "Calendar"
+msgstr "Calendario"
+
+#: templates/_partials/header_public.html:12
+#: templates/_partials/nav_admin.html:10
+msgid "Logout"
+msgstr "Esci"
+
+#: templates/_partials/nav_admin.html:9
+msgid "Submit"
+msgstr "Invia"
+
+#: templates/errors/404.html:3
+msgid "404 · Missing"
+msgstr "404 · Non trovato"
+
+#: templates/errors/404.html:11
+msgid "Error 404"
+msgstr "Errore 404"
+
+#: templates/errors/404.html:12
+msgid "MISSING"
+msgstr "SCOMPARSA"
+
+#: templates/errors/404.html:13
+msgid "GONE"
+msgstr "SPARITA"
+
+#: templates/errors/404.html:15
+msgid "This page does not (or no longer) exist."
+msgstr "Questa pagina non esiste (più)."
+
+#: templates/errors/404.html:16
+msgid "The show was cancelled, the flyer torn down, the link is in the bin."
+msgstr ""
+"Il concerto è stato annullato, il volantino strappato, il link è nel "
+"cestino."
+
+#: templates/errors/500.html:3
+msgid "500 · Something broke"
+msgstr "500 · Qualcosa è andato storto"
+
+#: templates/errors/500.html:11
+msgid "Error 500"
+msgstr "Errore 500"
+
+#: templates/errors/500.html:12
+msgid "DOWN"
+msgstr "FUORI USO"
+
+#: templates/errors/500.html:13
+msgid "SOUNDCHECK"
+msgstr "SOUNDCHECK"
+
+#: templates/errors/500.html:15
+msgid "Something went wrong on the server side."
+msgstr "Qualcosa è andato storto lato server."
+
+#: templates/errors/500.html:16
+msgid "Fuse blown, cable busted, something between stage and mixing desk."
+msgstr "Fusibile saltato, cavo rotto, qualcosa tra il palco e il mixer."
+
+#~ msgid "Invalid email or password."
+#~ msgstr "E-mail o password non validi."
+
+#~ msgid "This invite link is invalid or has expired."
+#~ msgstr "Questo link d’invito non è valido o è scaduto."
+
+#~ msgid ""
+#~ "Your message could not be sent —"
+#~ " please write to us directly at "
+#~ "kontakt@diytracker.ch."
+#~ msgstr ""
+#~ "Il messaggio non è stato inviato —"
+#~ " scrivici direttamente a kontakt@diytracker.ch."
+
+#~ msgid "Thanks! We will get back to you as soon as possible."
+#~ msgstr "Grazie! Ti risponderemo al più presto."
+
+#~ msgid "Invalid event selection."
+#~ msgstr "Selezione evento non valida."
+
+#~ msgid "This event already exists."
+#~ msgstr "Questo evento esiste già."
+
+#~ msgid "Event approved and added to calendar!"
+#~ msgstr "Evento approvato e aggiunto al calendario!"
+
+#~ msgid "Please provide all required venue details for a new venue."
+#~ msgstr "Inserisci tutti i dati richiesti per un nuovo locale."
+
+#~ msgid "Venue already exists. Using existing venue."
+#~ msgstr "Il locale esiste già. Verrà usato quello esistente."
+
+#~ msgid "Selected venue does not exist."
+#~ msgstr "Il locale selezionato non esiste."
+
+#~ msgid "Event submitted successfully!"
+#~ msgstr "Evento inviato con successo!"
+
+#~ msgid "Event updated successfully!"
+#~ msgstr "Evento aggiornato con successo!"
+
+#~ msgid "Event deleted successfully!"
+#~ msgstr "Evento eliminato con successo!"
+

@@ -1,0 +1,39 @@
+{% extends 'base_public.html' %}
+
+{% block title %}{{ _('Login') }} · diytracker.ch{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-4 py-12">
+  <div class="flyer-card p-8 relative">
+    <svg class="absolute -top-3 left-6 w-4 h-4 text-ink" aria-hidden="true"><use href="#sym-staple"/></svg>
+    <svg class="absolute -top-3 right-6 w-4 h-4 text-ink" aria-hidden="true"><use href="#sym-staple"/></svg>
+
+    <h2 class="font-richEatin text-5xl mis-reg leading-none mb-6">{{ _('LOGIN') }}</h2>
+
+    <form method="POST" class="space-y-4">
+      {{ form.hidden_tag() }}
+
+      <div>
+        {{ form.email.label(class="block font-mono text-xs uppercase tracking-widest text-smudge mb-1") }}
+        {{ form.email(class="border-2 border-ink bg-paper px-3 py-2 w-full font-mono text-sm focus:outline-none focus:border-bleed", placeholder="your@email.com") }}
+        {% if form.email.errors %}
+          <p class="text-bleed text-xs font-mono mt-1">{{ form.email.errors[0] }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        {{ form.password.label(class="block font-mono text-xs uppercase tracking-widest text-smudge mb-1") }}
+        {{ form.password(class="border-2 border-ink bg-paper px-3 py-2 w-full font-mono text-sm focus:outline-none focus:border-bleed") }}
+        {% if form.password.errors %}
+          <p class="text-bleed text-xs font-mono mt-1">{{ form.password.errors[0] }}</p>
+        {% endif %}
+      </div>
+
+      <button type="submit"
+              class="w-full bg-ink text-paper font-mono uppercase tracking-widest text-sm py-3 hover:bg-bleed transition-colors">
+        {{ _('Log in') }} →
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}
