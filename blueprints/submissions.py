@@ -12,6 +12,7 @@ from services.auth import login_required
 from services.i18n import gettext as _
 from services.uploads import UPLOAD_FOLDER, allowed_file, validate_image_content
 from utils import clean_genre_tokens, resolve_canton
+from utils.scrapers import SCRAPERS
 
 bp = Blueprint('submissions', __name__)
 
@@ -179,6 +180,7 @@ def event_queue():
         filter_date_from=(filter_date_from or now).isoformat(),
         filter_date_to=(filter_date_to or (now + relativedelta(months=2))).isoformat(),
         filter_source=filter_source or '',
+        sources=sorted(SCRAPERS.keys()),
     )
 
 

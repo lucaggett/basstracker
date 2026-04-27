@@ -24,8 +24,9 @@
     <label class="block text-xs uppercase tracking-widest text-smudge mb-1">{{ _('Source') }}</label>
     <select name="source" class="border-2 border-ink bg-paper px-2 py-1 text-sm focus:outline-none focus:border-bleed">
       <option value="" {% if not filter_source %}selected{% endif %}>{{ _('All') }}</option>
-      <option value="metalgigs" {% if filter_source == 'metalgigs' %}selected{% endif %}>MetalGigs</option>
-      <option value="petzi" {% if filter_source == 'petzi' %}selected{% endif %}>Petzi</option>
+      {% for src in sources %}
+      <option value="{{ src }}" {% if filter_source == src %}selected{% endif %}>{{ src | replace('_', ' ') | title }}</option>
+      {% endfor %}
     </select>
   </div>
   <button type="submit"
