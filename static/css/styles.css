@@ -3,15 +3,11 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Fonts — self-hosted, font-display: swap keeps first paint unblocked.
-   JetBrains Mono files are expected at /static/fonts/.  If absent, the
+   Fonts.  Audiowide (Y2K chrome bevel display) loaded from Google Fonts.
+   JetBrains Mono is self-hosted; if the woff2 files are missing the
    stack defined in tailwind.config.js falls back to system monospace.
    ───────────────────────────────────────────────────────────────────── */
-@font-face {
-    font-family: 'RichEatinAllCaps';
-    src: url('../fonts/MISPROJECT.TTF') format('truetype');
-    font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
 
 @font-face {
     font-family: 'JetBrains Mono';
@@ -30,84 +26,168 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens — exposed as CSS custom properties so SVG filter attrs
-   and inline styles can reference them without Tailwind interpolation.
+   Design tokens — exposed as CSS custom properties so SVG attrs and
+   inline styles can reference them without Tailwind interpolation.
    ───────────────────────────────────────────────────────────────────── */
 :root {
-    --paper: #ece7dc;
-    --ink: #0a0a0a;
-    --bleed: #c21a1a;
-    --bleed-offset: #1a4ec2;
-    --smudge: #6b6259;
+    --paper: #0a0014;
+    --ink: #e8e8f0;
+    --bleed: #00ffff;
+    --bleed-offset: #ff00cc;
+    --smudge: #9090a8;
+    --purple-deep: #1a0033;
+    --purple-mid: #2d0050;
+    --purple-glow: #4a006e;
+}
+
+/* Body picks up the deep-purple gradient.  The Tailwind `bg-paper` class
+   on <body> still works as a fallback color before the gradient layers in. */
+html, body {
+    background: var(--paper);
+}
+
+body {
+    background:
+        linear-gradient(180deg, var(--purple-deep) 0%, var(--purple-mid) 45%, var(--paper) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Component layer — shared primitives for the xerox-zine public pages.
-   Admin pages get only the font + palette tokens, none of these classes.
+   Component layer.  Class names are kept stable across the rebrand so
+   templates don't need a global rename — only the visual definitions
+   change.  New classes (.chrome-text, .chrome-panel, .scanlines) are
+   additive for areas where the old vocabulary was too zine-specific.
    ───────────────────────────────────────────────────────────────────── */
 @layer components {
+    /* Full-viewport scanline overlay — replaces the photocopy grain. */
     .grain-overlay {
         position: fixed;
         inset: 0;
         pointer-events: none;
-        mix-blend-mode: multiply;
-        opacity: 0.35;
+        background:
+            repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.04) 0px,
+                rgba(255, 255, 255, 0.04) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        mix-blend-mode: screen;
+        opacity: 0.6;
         z-index: 50;
     }
 
-    .mis-reg {
+    /* Glitch text — was mis-registered red/blue; now cyan/magenta RGB shift. */
+    .mis-reg,
+    .chrome-text {
         text-shadow:
             2px 0 0 var(--bleed),
             -2px 0 0 var(--bleed-offset);
     }
 
-    .flyer-card {
+    /* Chrome bevel headline — silver linear gradient text fill. */
+    .chrome-text {
+        background: linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #d8d8e8 30%,
+            #6a5a8a 55%,
+            #d8d8e8 75%,
+            #ffffff 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    /* Card / panel.  Was a white flyer with a hard drop shadow; now a
+       dark chrome panel with subtle inner sheen and dual cyan/magenta glow. */
+    .flyer-card,
+    .chrome-panel {
         position: relative;
-        background: var(--paper);
-        border: 1px solid var(--ink);
-        box-shadow: 3px 3px 0 var(--ink);
+        background:
+            linear-gradient(180deg, rgba(40, 20, 70, 0.85) 0%, rgba(20, 8, 40, 0.92) 100%);
+        border: 1px solid rgba(232, 232, 240, 0.35);
+        box-shadow:
+            0 0 0 1px rgba(0, 255, 255, 0.18),
+            0 0 18px -4px rgba(0, 255, 255, 0.35),
+            0 0 26px -6px rgba(255, 0, 204, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(2px);
     }
 
+    .flyer-card:hover,
+    .chrome-panel:hover {
+        box-shadow:
+            0 0 0 1px rgba(0, 255, 255, 0.4),
+            0 0 24px -4px rgba(0, 255, 255, 0.55),
+            0 0 32px -6px rgba(255, 0, 204, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Was a torn-paper SVG mask; now a 1px cyan-to-magenta gradient line. */
     .torn-divider {
-        height: 10px;
-        background: var(--ink);
-        mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,10 L0,4 L4,6 L8,2 L14,5 L20,1 L26,6 L34,3 L40,7 L48,2 L54,5 L62,1 L68,6 L76,3 L82,6 L90,1 L96,5 L100,3 L100,10 Z' fill='black'/></svg>");
-        mask-size: 100% 100%;
-        mask-repeat: no-repeat;
-        -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,10 L0,4 L4,6 L8,2 L14,5 L20,1 L26,6 L34,3 L40,7 L48,2 L54,5 L62,1 L68,6 L76,3 L82,6 L90,1 L96,5 L100,3 L100,10 Z' fill='black'/></svg>");
-        -webkit-mask-size: 100% 100%;
-        -webkit-mask-repeat: no-repeat;
+        height: 2px;
+        background: linear-gradient(90deg, var(--bleed) 0%, var(--bleed-offset) 100%);
+        opacity: 0.6;
     }
 
+    /* Was halftone dot pattern; now a faint hex-grid for tech feel. */
     .halftone {
-        background-image: var(--tw-halftone, radial-gradient(circle, var(--ink) 1px, transparent 1.6px));
-        background-size: 4px 4px;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 32px 32px;
     }
 
+    /* Stamp — kept as a rotated badge but recoloured to cyan/magenta. */
     .stamp {
         display: inline-block;
         color: var(--bleed);
-        border: 4px double var(--bleed);
+        border: 2px solid var(--bleed);
         padding: 0.25rem 0.75rem;
         font-family: 'JetBrains Mono', ui-monospace, monospace;
         font-weight: 700;
         letter-spacing: 0.08em;
-        transform: rotate(-8deg);
+        transform: rotate(-6deg);
+        text-shadow: 1px 0 0 var(--bleed-offset);
     }
 
+    /* Official-doc surface for legal pages — kept dark to match the rebrand. */
     .official-doc {
-        background: #f5f1e6;
-        border: 1px solid var(--ink);
-        box-shadow: 2px 2px 0 var(--ink);
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        background: rgba(20, 12, 40, 0.85);
+        border: 1px solid rgba(232, 232, 240, 0.25);
+        box-shadow: 0 0 16px -4px rgba(0, 255, 255, 0.25);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
         color: var(--ink);
+    }
+
+    /* Additive: scanline overlay you can drop onto any container. */
+    .scanlines {
+        position: relative;
+    }
+    .scanlines::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.05) 0px,
+                rgba(255, 255, 255, 0.05) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        mix-blend-mode: overlay;
     }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Motion — every animation is opt-in by default.  When the user has NOT
-   asked for reduced motion, we layer subtle movement on top.  Nothing
-   essential relies on motion; grain/halftone/mis-reg stay either way.
+   Motion — opt-in via prefers-reduced-motion: no-preference.  Static
+   visuals (chrome, scanlines, gradient) remain regardless.
    ───────────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
     .today-stamp {
@@ -116,18 +196,19 @@
 
     @supports (animation-timeline: scroll()) {
         .scroll-jitter {
-            animation: jitter linear both;
             animation-timeline: view();
             animation-range: entry 0% cover 40%;
         }
     }
 
-    .mis-reg:hover {
-        animation: misreg 0.9s ease-in-out infinite;
+    .mis-reg:hover,
+    .chrome-text:hover,
+    .glitch-hover:hover {
+        animation: glitch 0.7s steps(2) infinite;
     }
 }
 
-/* Crosshair cursor only on fine-pointer devices (never on touch). */
+/* Crosshair cursor only on fine-pointer devices. */
 @media (hover: hover) and (pointer: fine) {
     body.calendar-cursor {
         cursor: url('../img/cursor-crosshair.svg') 16 16, crosshair;

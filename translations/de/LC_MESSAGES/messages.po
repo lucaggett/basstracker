@@ -1,9 +1,9 @@
-# German translations for diytracker.ch
+# German translations for basstracker.ch
 # Copyright (C) 2026
-# This file is distributed under the same license as the diytracker project.
+# This file is distributed under the same license as the basstracker project.
 msgid ""
 msgstr ""
-"Project-Id-Version: diytracker 0.1\n"
+"Project-Id-Version: basstracker 0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-23 21:01+0200\n"
 "PO-Revision-Date: 2026-04-21 00:00+0000\n"
@@ -226,8 +226,8 @@ msgid "About"
 msgstr "About"
 
 #: templates/about.html:4
-msgid "What diytracker.ch is — and how you can contribute."
-msgstr "Was ist diytracker.ch — und wie du mitmachen kannst."
+msgid "What basstracker.ch is — and how you can contribute."
+msgstr "Was ist basstracker.ch — und wie du mitmachen kannst."
 
 #: templates/about.html:10
 msgid "What this is"
@@ -239,11 +239,12 @@ msgstr "ABOUT"
 
 #: templates/about.html:15
 msgid ""
-"diytracker.ch is a non-commercial event calendar for DIY, rock, metal and"
-" punk concerts in Switzerland."
+"basstracker.ch is a non-commercial event calendar for bass, dubstep, drum "
+"& bass, breakcore and experimental electronic events in Switzerland."
 msgstr ""
-"diytracker.ch ist ein nicht-kommerzieller Veranstaltungskalender für "
-"DIY-, Rock-, Metal- und Punk-Konzerte in der Schweiz."
+"basstracker.ch ist ein nicht-kommerzieller Veranstaltungskalender für "
+"Bass-, Dubstep-, Drum & Bass-, Breakcore- und experimentelle elektronische "
+"Events in der Schweiz."
 
 #: templates/about.html:21
 msgid "Contribute"
@@ -483,16 +484,16 @@ msgid "left"
 msgstr "verbleibend"
 
 #: templates/calendar.html:3
-msgid "diytracker.ch · Swiss DIY concerts"
-msgstr "diytracker.ch · Schweizer DIY-Konzerte"
+msgid "basstracker.ch · Swiss bass & electronic events"
+msgstr "basstracker.ch · Schweizer Bass & Electronic Events"
 
 #: templates/calendar.html:4
 msgid ""
-"DIY event tracker for Switzerland — concerts, festivals and underground "
-"shows."
+"Basstracker for Switzerland — bass, dubstep, dnb, breakcore and "
+"experimental electronic shows."
 msgstr ""
-"DIY Event Tracker Schweiz — Konzerte, Festivals und Shows aus dem "
-"Underground."
+"Basstracker Schweiz — Bass, Dubstep, DnB, Breakcore und experimentelle "
+"elektronische Shows."
 
 #: templates/calendar.html:34
 msgid "TODAY"
@@ -1020,8 +1021,8 @@ msgid "Delete venue permanently?"
 msgstr "Venue dauerhaft löschen?"
 
 #: templates/_partials/footer_public.html:10
-msgid "Underground. Non-commercial. Hand-curated."
-msgstr "Underground. Nicht-kommerziell. Von Hand gepflegt."
+msgid "Subbass. Non-commercial. Hand-curated."
+msgstr "Subbass. Nicht-kommerziell. Von Hand gepflegt."
 
 #: templates/_partials/footer_public.html:14
 msgid "Legal"
@@ -1116,11 +1117,11 @@ msgstr "Sicherung raus, Kabel kaputt, irgendwas zwischen Bühne und Mischpult."
 #~ msgid ""
 #~ "Your message could not be sent —"
 #~ " please write to us directly at "
-#~ "kontakt@diytracker.ch."
+#~ "kontakt@basstracker.ch."
 #~ msgstr ""
 #~ "Nachricht konnte nicht gesendet werden —"
 #~ " bitte schreib uns direkt an "
-#~ "kontakt@diytracker.ch."
+#~ "kontakt@basstracker.ch."
 
 #~ msgid "Thanks! We will get back to you as soon as possible."
 #~ msgstr "Danke! Wir melden uns sobald wie möglich."

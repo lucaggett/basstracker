@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}diytracker.ch{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}DIY Event Tracker Schweiz — Konzerte, Festivals und Shows aus dem Underground.{% endblock %}">
+  <title>{% block title %}basstracker.ch{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Basstracker Schweiz — Bass, Dubstep, DnB, Breakcore und experimentelle elektronische Events aus dem Underground.{% endblock %}">
   <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
-  <link rel="preload" as="font" type="font/ttf" href="{{ url_for('static', filename='fonts/MISPROJECT.TTF') }}" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
   {% block head_extra %}{% endblock %}
 </head>
@@ -14,13 +15,9 @@
 
   {% include '_partials/svg_defs.html' %}
 
-  {# Grain overlay: a fixed full-viewport SVG noise rectangle, blended via multiply.
-     Pure CSS/SVG — no images, no third-party requests. #}
-  <div class="grain-overlay" aria-hidden="true">
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <rect width="100%" height="100%" filter="url(#xerox-grain)"/>
-    </svg>
-  </div>
+  {# Scanline overlay: pure-CSS horizontal scanlines, blended via screen.
+     Replaces the photocopy grain that lived here in the previous identity. #}
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   {% include '_partials/header_public.html' %}
 

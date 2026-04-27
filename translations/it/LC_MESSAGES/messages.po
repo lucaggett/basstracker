@@ -1,11 +1,11 @@
-# Italian translations for diytracker.
+# Italian translations for basstracker.
 # Copyright (C) 2026 ORGANIZATION
-# This file is distributed under the same license as the diytracker project.
+# This file is distributed under the same license as the basstracker project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: diytracker 0.1\n"
+"Project-Id-Version: basstracker 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-04-23 21:01+0200\n"
 "PO-Revision-Date: 2026-04-22 12:23+0200\n"
@@ -228,8 +228,8 @@ msgid "About"
 msgstr "Info"
 
 #: templates/about.html:4
-msgid "What diytracker.ch is — and how you can contribute."
-msgstr "Cos'è diytracker.ch — e come puoi contribuire."
+msgid "What basstracker.ch is — and how you can contribute."
+msgstr "Cos'è basstracker.ch — e come puoi contribuire."
 
 #: templates/about.html:10
 msgid "What this is"
@@ -241,11 +241,12 @@ msgstr "INFO"
 
 #: templates/about.html:15
 msgid ""
-"diytracker.ch is a non-commercial event calendar for DIY, rock, metal and"
-" punk concerts in Switzerland."
+"basstracker.ch is a non-commercial event calendar for bass, dubstep, drum "
+"& bass, breakcore and experimental electronic events in Switzerland."
 msgstr ""
-"diytracker.ch è un calendario eventi non commerciale per concerti DIY, "
-"rock, metal e punk in Svizzera."
+"basstracker.ch è un calendario eventi non commerciale per serate bass, "
+"dubstep, drum & bass, breakcore ed eventi elettronici sperimentali in "
+"Svizzera."
 
 #: templates/about.html:21
 msgid "Contribute"
@@ -483,14 +484,16 @@ msgid "left"
 msgstr "rimanenti"
 
 #: templates/calendar.html:3
-msgid "diytracker.ch · Swiss DIY concerts"
-msgstr "diytracker.ch · Concerti DIY svizzeri"
+msgid "basstracker.ch · Swiss bass & electronic events"
+msgstr "basstracker.ch · Eventi bass & elettronici svizzeri"
 
 #: templates/calendar.html:4
 msgid ""
-"DIY event tracker for Switzerland — concerts, festivals and underground "
-"shows."
-msgstr "Agenda eventi DIY per la Svizzera — concerti, festival e show underground."
+"Basstracker for Switzerland — bass, dubstep, dnb, breakcore and "
+"experimental electronic shows."
+msgstr ""
+"Basstracker per la Svizzera — bass, dubstep, dnb, breakcore e show "
+"elettronici sperimentali."
 
 #: templates/calendar.html:34
 msgid "TODAY"
@@ -1018,8 +1021,8 @@ msgid "Delete venue permanently?"
 msgstr "Eliminare il locale definitivamente?"
 
 #: templates/_partials/footer_public.html:10
-msgid "Underground. Non-commercial. Hand-curated."
-msgstr "Underground. Non commerciale. Curato a mano."
+msgid "Subbass. Non-commercial. Hand-curated."
+msgstr "Subbass. Non commerciale. Curato a mano."
 
 #: templates/_partials/footer_public.html:14
 msgid "Legal"
@@ -1114,10 +1117,10 @@ msgstr "Fusibile saltato, cavo rotto, qualcosa tra il palco e il mixer."
 #~ msgid ""
 #~ "Your message could not be sent —"
 #~ " please write to us directly at "
-#~ "kontakt@diytracker.ch."
+#~ "kontakt@basstracker.ch."
 #~ msgstr ""
 #~ "Il messaggio non è stato inviato —"
-#~ " scrivici direttamente a kontakt@diytracker.ch."
+#~ " scrivici direttamente a kontakt@basstracker.ch."
 
 #~ msgid "Thanks! We will get back to you as soon as possible."
 #~ msgstr "Grazie! Ti risponderemo al più presto."

@@ -1,5 +1,113 @@
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
 /*
-! tailwindcss v3.4.10 | MIT License | https://tailwindcss.com
+! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
 */
 
 /*
@@ -442,116 +550,8 @@ video {
 
 /* Make elements with the HTML hidden attribute stay hidden by default */
 
-[hidden] {
+[hidden]:where(:not([hidden="until-found"])) {
   display: none;
-}
-
-*, ::before, ::after {
-  --tw-border-spacing-x: 0;
-  --tw-border-spacing-y: 0;
-  --tw-translate-x: 0;
-  --tw-translate-y: 0;
-  --tw-rotate: 0;
-  --tw-skew-x: 0;
-  --tw-skew-y: 0;
-  --tw-scale-x: 1;
-  --tw-scale-y: 1;
-  --tw-pan-x:  ;
-  --tw-pan-y:  ;
-  --tw-pinch-zoom:  ;
-  --tw-scroll-snap-strictness: proximity;
-  --tw-gradient-from-position:  ;
-  --tw-gradient-via-position:  ;
-  --tw-gradient-to-position:  ;
-  --tw-ordinal:  ;
-  --tw-slashed-zero:  ;
-  --tw-numeric-figure:  ;
-  --tw-numeric-spacing:  ;
-  --tw-numeric-fraction:  ;
-  --tw-ring-inset:  ;
-  --tw-ring-offset-width: 0px;
-  --tw-ring-offset-color: #fff;
-  --tw-ring-color: rgb(59 130 246 / 0.5);
-  --tw-ring-offset-shadow: 0 0 #0000;
-  --tw-ring-shadow: 0 0 #0000;
-  --tw-shadow: 0 0 #0000;
-  --tw-shadow-colored: 0 0 #0000;
-  --tw-blur:  ;
-  --tw-brightness:  ;
-  --tw-contrast:  ;
-  --tw-grayscale:  ;
-  --tw-hue-rotate:  ;
-  --tw-invert:  ;
-  --tw-saturate:  ;
-  --tw-sepia:  ;
-  --tw-drop-shadow:  ;
-  --tw-backdrop-blur:  ;
-  --tw-backdrop-brightness:  ;
-  --tw-backdrop-contrast:  ;
-  --tw-backdrop-grayscale:  ;
-  --tw-backdrop-hue-rotate:  ;
-  --tw-backdrop-invert:  ;
-  --tw-backdrop-opacity:  ;
-  --tw-backdrop-saturate:  ;
-  --tw-backdrop-sepia:  ;
-  --tw-contain-size:  ;
-  --tw-contain-layout:  ;
-  --tw-contain-paint:  ;
-  --tw-contain-style:  ;
-}
-
-::backdrop {
-  --tw-border-spacing-x: 0;
-  --tw-border-spacing-y: 0;
-  --tw-translate-x: 0;
-  --tw-translate-y: 0;
-  --tw-rotate: 0;
-  --tw-skew-x: 0;
-  --tw-skew-y: 0;
-  --tw-scale-x: 1;
-  --tw-scale-y: 1;
-  --tw-pan-x:  ;
-  --tw-pan-y:  ;
-  --tw-pinch-zoom:  ;
-  --tw-scroll-snap-strictness: proximity;
-  --tw-gradient-from-position:  ;
-  --tw-gradient-via-position:  ;
-  --tw-gradient-to-position:  ;
-  --tw-ordinal:  ;
-  --tw-slashed-zero:  ;
-  --tw-numeric-figure:  ;
-  --tw-numeric-spacing:  ;
-  --tw-numeric-fraction:  ;
-  --tw-ring-inset:  ;
-  --tw-ring-offset-width: 0px;
-  --tw-ring-offset-color: #fff;
-  --tw-ring-color: rgb(59 130 246 / 0.5);
-  --tw-ring-offset-shadow: 0 0 #0000;
-  --tw-ring-shadow: 0 0 #0000;
-  --tw-shadow: 0 0 #0000;
-  --tw-shadow-colored: 0 0 #0000;
-  --tw-blur:  ;
-  --tw-brightness:  ;
-  --tw-contrast:  ;
-  --tw-grayscale:  ;
-  --tw-hue-rotate:  ;
-  --tw-invert:  ;
-  --tw-saturate:  ;
-  --tw-sepia:  ;
-  --tw-drop-shadow:  ;
-  --tw-backdrop-blur:  ;
-  --tw-backdrop-brightness:  ;
-  --tw-backdrop-contrast:  ;
-  --tw-backdrop-grayscale:  ;
-  --tw-backdrop-hue-rotate:  ;
-  --tw-backdrop-invert:  ;
-  --tw-backdrop-opacity:  ;
-  --tw-backdrop-saturate:  ;
-  --tw-backdrop-sepia:  ;
-  --tw-contain-size:  ;
-  --tw-contain-layout:  ;
-  --tw-contain-paint:  ;
-  --tw-contain-style:  ;
 }
 
 .container {
@@ -588,56 +588,132 @@ video {
   }
 }
 
+/* Full-viewport scanline overlay — replaces the photocopy grain. */
+
 .grain-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.35;
+  background:
+            repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.04) 0px,
+                rgba(255, 255, 255, 0.04) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+  mix-blend-mode: screen;
+  opacity: 0.6;
   z-index: 50;
 }
 
-.mis-reg {
+/* Glitch text — was mis-registered red/blue; now cyan/magenta RGB shift. */
+
+.mis-reg,
+    .chrome-text {
   text-shadow:
             2px 0 0 var(--bleed),
             -2px 0 0 var(--bleed-offset);
 }
 
-.flyer-card {
-  position: relative;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+/* Chrome bevel headline — silver linear gradient text fill. */
+
+.chrome-text {
+  background: linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #d8d8e8 30%,
+            #6a5a8a 55%,
+            #d8d8e8 75%,
+            #ffffff 100%
+        );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
-.torn-divider {
-  height: 10px;
-  background: var(--ink);
-  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,10 L0,4 L4,6 L8,2 L14,5 L20,1 L26,6 L34,3 L40,7 L48,2 L54,5 L62,1 L68,6 L76,3 L82,6 L90,1 L96,5 L100,3 L100,10 Z' fill='black'/></svg>");
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,10 L0,4 L4,6 L8,2 L14,5 L20,1 L26,6 L34,3 L40,7 L48,2 L54,5 L62,1 L68,6 L76,3 L82,6 L90,1 L96,5 L100,3 L100,10 Z' fill='black'/></svg>");
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
+/* Card / panel.  Was a white flyer with a hard drop shadow; now a
+       dark chrome panel with subtle inner sheen and dual cyan/magenta glow. */
+
+.flyer-card,
+    .chrome-panel {
+  position: relative;
+  background:
+            linear-gradient(180deg, rgba(40, 20, 70, 0.85) 0%, rgba(20, 8, 40, 0.92) 100%);
+  border: 1px solid rgba(232, 232, 240, 0.35);
+  box-shadow:
+            0 0 0 1px rgba(0, 255, 255, 0.18),
+            0 0 18px -4px rgba(0, 255, 255, 0.35),
+            0 0 26px -6px rgba(255, 0, 204, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
 }
+
+.flyer-card:hover,
+    .chrome-panel:hover {
+  box-shadow:
+            0 0 0 1px rgba(0, 255, 255, 0.4),
+            0 0 24px -4px rgba(0, 255, 255, 0.55),
+            0 0 32px -6px rgba(255, 0, 204, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Was a torn-paper SVG mask; now a 1px cyan-to-magenta gradient line. */
+
+.torn-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--bleed) 0%, var(--bleed-offset) 100%);
+  opacity: 0.6;
+}
+
+/* Was halftone dot pattern; now a faint hex-grid for tech feel. */
+
+/* Stamp — kept as a rotated badge but recoloured to cyan/magenta. */
 
 .stamp {
   display: inline-block;
   color: var(--bleed);
-  border: 4px double var(--bleed);
+  border: 2px solid var(--bleed);
   padding: 0.25rem 0.75rem;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-weight: 700;
   letter-spacing: 0.08em;
-  transform: rotate(-8deg);
+  transform: rotate(-6deg);
+  text-shadow: 1px 0 0 var(--bleed-offset);
 }
 
+/* Official-doc surface for legal pages — kept dark to match the rebrand. */
+
 .official-doc {
-  background: #f5f1e6;
-  border: 1px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  font-family: 'Times New Roman', Times, Georgia, serif;
+  background: rgba(20, 12, 40, 0.85);
+  border: 1px solid rgba(232, 232, 240, 0.25);
+  box-shadow: 0 0 16px -4px rgba(0, 255, 255, 0.25);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   color: var(--ink);
+}
+
+/* Additive: scanline overlay you can drop onto any container. */
+
+.scanlines {
+  position: relative;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+            repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.05) 0px,
+                rgba(255, 255, 255, 0.05) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+  mix-blend-mode: overlay;
 }
 
 .sr-only {
@@ -755,6 +831,14 @@ video {
   margin-bottom: 1.5rem;
 }
 
+.mb-8 {
+  margin-bottom: 2rem;
+}
+
+.ml-1 {
+  margin-left: 0.25rem;
+}
+
 .ml-auto {
   margin-left: auto;
 }
@@ -769,6 +853,10 @@ video {
 
 .mt-1 {
   margin-top: 0.25rem;
+}
+
+.mt-10 {
+  margin-top: 2.5rem;
 }
 
 .mt-16 {
@@ -911,11 +999,6 @@ video {
   flex-shrink: 0;
 }
 
-.rotate-180 {
-  --tw-rotate: 180deg;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
 .transform {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
@@ -930,8 +1013,16 @@ video {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
 .cursor-pointer {
   cursor: pointer;
+}
+
+.resize-y {
+  resize: vertical;
 }
 
 .list-disc {
@@ -1060,6 +1151,10 @@ video {
   white-space: nowrap;
 }
 
+.whitespace-pre-line {
+  white-space: pre-line;
+}
+
 .break-all {
   word-break: break-all;
 }
@@ -1084,8 +1179,16 @@ video {
   border-bottom-width: 1px;
 }
 
+.border-b-2 {
+  border-bottom-width: 2px;
+}
+
 .border-t {
   border-top-width: 1px;
+}
+
+.border-t-2 {
+  border-top-width: 2px;
 }
 
 .border-double {
@@ -1094,12 +1197,12 @@ video {
 
 .border-bleed {
   --tw-border-opacity: 1;
-  border-color: rgb(194 26 26 / var(--tw-border-opacity));
+  border-color: rgb(0 255 255 / var(--tw-border-opacity, 1));
 }
 
 .border-bleed-offset {
   --tw-border-opacity: 1;
-  border-color: rgb(26 78 194 / var(--tw-border-opacity));
+  border-color: rgb(255 0 204 / var(--tw-border-opacity, 1));
 }
 
 .border-current {
@@ -1108,58 +1211,92 @@ video {
 
 .border-ink {
   --tw-border-opacity: 1;
-  border-color: rgb(10 10 10 / var(--tw-border-opacity));
+  border-color: rgb(232 232 240 / var(--tw-border-opacity, 1));
+}
+
+.border-ink\/20 {
+  border-color: rgb(232 232 240 / 0.2);
 }
 
 .border-ink\/30 {
-  border-color: rgb(10 10 10 / 0.3);
+  border-color: rgb(232 232 240 / 0.3);
 }
 
 .border-ink\/40 {
-  border-color: rgb(10 10 10 / 0.4);
+  border-color: rgb(232 232 240 / 0.4);
 }
 
 .border-paper {
   --tw-border-opacity: 1;
-  border-color: rgb(236 231 220 / var(--tw-border-opacity));
+  border-color: rgb(10 0 20 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-deep {
+  --tw-border-opacity: 1;
+  border-color: rgb(26 0 51 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-glow {
+  --tw-border-opacity: 1;
+  border-color: rgb(74 0 110 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-mid {
+  --tw-border-opacity: 1;
+  border-color: rgb(45 0 80 / var(--tw-border-opacity, 1));
 }
 
 .border-smudge {
   --tw-border-opacity: 1;
-  border-color: rgb(107 98 89 / var(--tw-border-opacity));
+  border-color: rgb(144 144 168 / var(--tw-border-opacity, 1));
 }
 
 .bg-bleed {
   --tw-bg-opacity: 1;
-  background-color: rgb(194 26 26 / var(--tw-bg-opacity));
+  background-color: rgb(0 255 255 / var(--tw-bg-opacity, 1));
 }
 
 .bg-bleed-offset {
   --tw-bg-opacity: 1;
-  background-color: rgb(26 78 194 / var(--tw-bg-opacity));
+  background-color: rgb(255 0 204 / var(--tw-bg-opacity, 1));
 }
 
 .bg-ink {
   --tw-bg-opacity: 1;
-  background-color: rgb(10 10 10 / var(--tw-bg-opacity));
+  background-color: rgb(232 232 240 / var(--tw-bg-opacity, 1));
 }
 
 .bg-ink\/5 {
-  background-color: rgb(10 10 10 / 0.05);
+  background-color: rgb(232 232 240 / 0.05);
 }
 
 .bg-ink\/60 {
-  background-color: rgb(10 10 10 / 0.6);
+  background-color: rgb(232 232 240 / 0.6);
 }
 
 .bg-paper {
   --tw-bg-opacity: 1;
-  background-color: rgb(236 231 220 / var(--tw-bg-opacity));
+  background-color: rgb(10 0 20 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-deep {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 0 51 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-glow {
+  --tw-bg-opacity: 1;
+  background-color: rgb(74 0 110 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-mid {
+  --tw-bg-opacity: 1;
+  background-color: rgb(45 0 80 / var(--tw-bg-opacity, 1));
 }
 
 .bg-smudge {
   --tw-bg-opacity: 1;
-  background-color: rgb(107 98 89 / var(--tw-bg-opacity));
+  background-color: rgb(144 144 168 / var(--tw-bg-opacity, 1));
 }
 
 .p-3 {
@@ -1267,6 +1404,10 @@ video {
   padding-left: 1.25rem;
 }
 
+.pr-4 {
+  padding-right: 1rem;
+}
+
 .pt-3 {
   padding-top: 0.75rem;
 }
@@ -1299,12 +1440,16 @@ video {
   vertical-align: top;
 }
 
+.font-bevel {
+  font-family: Audiowide, Eurostile, Impact, sans-serif;
+}
+
 .font-mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .font-richEatin {
-  font-family: RichEatinAllCaps, sans-serif;
+  font-family: Audiowide, Eurostile, Impact, sans-serif;
 }
 
 .text-3xl {
@@ -1392,39 +1537,64 @@ video {
 
 .text-bleed {
   --tw-text-opacity: 1;
-  color: rgb(194 26 26 / var(--tw-text-opacity));
+  color: rgb(0 255 255 / var(--tw-text-opacity, 1));
 }
 
 .text-bleed-offset {
   --tw-text-opacity: 1;
-  color: rgb(26 78 194 / var(--tw-text-opacity));
+  color: rgb(255 0 204 / var(--tw-text-opacity, 1));
+}
+
+.text-green-700 {
+  --tw-text-opacity: 1;
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1));
 }
 
 .text-ink {
   --tw-text-opacity: 1;
-  color: rgb(10 10 10 / var(--tw-text-opacity));
+  color: rgb(232 232 240 / var(--tw-text-opacity, 1));
 }
 
 .text-ink\/40 {
-  color: rgb(10 10 10 / 0.4);
+  color: rgb(232 232 240 / 0.4);
 }
 
 .text-paper {
   --tw-text-opacity: 1;
-  color: rgb(236 231 220 / var(--tw-text-opacity));
+  color: rgb(10 0 20 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-deep {
+  --tw-text-opacity: 1;
+  color: rgb(26 0 51 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-glow {
+  --tw-text-opacity: 1;
+  color: rgb(74 0 110 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-mid {
+  --tw-text-opacity: 1;
+  color: rgb(45 0 80 / var(--tw-text-opacity, 1));
 }
 
 .text-smudge {
   --tw-text-opacity: 1;
-  color: rgb(107 98 89 / var(--tw-text-opacity));
+  color: rgb(144 144 168 / var(--tw-text-opacity, 1));
 }
 
 .text-smudge\/60 {
-  color: rgb(107 98 89 / 0.6);
+  color: rgb(144 144 168 / 0.6);
 }
 
 .text-smudge\/70 {
-  color: rgb(107 98 89 / 0.7);
+  color: rgb(144 144 168 / 0.7);
+}
+
+.text-yellow-700 {
+  --tw-text-opacity: 1;
+  color: rgb(161 98 7 / var(--tw-text-opacity, 1));
 }
 
 .underline {
@@ -1436,7 +1606,11 @@ video {
 }
 
 .accent-bleed {
-  accent-color: #c21a1a;
+  accent-color: #00ffff;
+}
+
+.opacity-40 {
+  opacity: 0.4;
 }
 
 .shadow-\[3px_3px_0_var\(--bleed\)\] {
@@ -1472,18 +1646,10 @@ video {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Fonts — self-hosted, font-display: swap keeps first paint unblocked.
-   JetBrains Mono files are expected at /static/fonts/.  If absent, the
+   Fonts.  Audiowide (Y2K chrome bevel display) loaded from Google Fonts.
+   JetBrains Mono is self-hosted; if the woff2 files are missing the
    stack defined in tailwind.config.js falls back to system monospace.
    ───────────────────────────────────────────────────────────────────── */
-
-@font-face {
-  font-family: 'RichEatinAllCaps';
-
-  src: url('../fonts/MISPROJECT.TTF') format('truetype');
-
-  font-display: swap;
-}
 
 @font-face {
   font-family: 'JetBrains Mono';
@@ -1510,27 +1676,45 @@ video {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens — exposed as CSS custom properties so SVG filter attrs
-   and inline styles can reference them without Tailwind interpolation.
+   Design tokens — exposed as CSS custom properties so SVG attrs and
+   inline styles can reference them without Tailwind interpolation.
    ───────────────────────────────────────────────────────────────────── */
 
 :root {
-  --paper: #ece7dc;
-  --ink: #0a0a0a;
-  --bleed: #c21a1a;
-  --bleed-offset: #1a4ec2;
-  --smudge: #6b6259;
+  --paper: #0a0014;
+  --ink: #e8e8f0;
+  --bleed: #00ffff;
+  --bleed-offset: #ff00cc;
+  --smudge: #9090a8;
+  --purple-deep: #1a0033;
+  --purple-mid: #2d0050;
+  --purple-glow: #4a006e;
+}
+
+/* Body picks up the deep-purple gradient.  The Tailwind `bg-paper` class
+   on <body> still works as a fallback color before the gradient layers in. */
+
+html, body {
+  background: var(--paper);
+}
+
+body {
+  background:
+        linear-gradient(180deg, var(--purple-deep) 0%, var(--purple-mid) 45%, var(--paper) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Component layer — shared primitives for the xerox-zine public pages.
-   Admin pages get only the font + palette tokens, none of these classes.
+   Component layer.  Class names are kept stable across the rebrand so
+   templates don't need a global rename — only the visual definitions
+   change.  New classes (.chrome-text, .chrome-panel, .scanlines) are
+   additive for areas where the old vocabulary was too zine-specific.
    ───────────────────────────────────────────────────────────────────── */
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Motion — every animation is opt-in by default.  When the user has NOT
-   asked for reduced motion, we layer subtle movement on top.  Nothing
-   essential relies on motion; grain/halftone/mis-reg stay either way.
+   Motion — opt-in via prefers-reduced-motion: no-preference.  Static
+   visuals (chrome, scanlines, gradient) remain regardless.
    ───────────────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1540,18 +1724,19 @@ video {
 
   @supports (animation-timeline: scroll()) {
     .scroll-jitter {
-      animation: jitter linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
     }
   }
 
-  .mis-reg:hover {
-    animation: misreg 0.9s ease-in-out infinite;
+  .mis-reg:hover,
+    .chrome-text:hover,
+    .glitch-hover:hover {
+    animation: glitch 0.7s steps(2) infinite;
   }
 }
 
-/* Crosshair cursor only on fine-pointer devices (never on touch). */
+/* Crosshair cursor only on fine-pointer devices. */
 
 @media (hover: hover) and (pointer: fine) {
   body.calendar-cursor {
@@ -1561,36 +1746,36 @@ video {
 
 .hover\:border-bleed:hover {
   --tw-border-opacity: 1;
-  border-color: rgb(194 26 26 / var(--tw-border-opacity));
+  border-color: rgb(0 255 255 / var(--tw-border-opacity, 1));
 }
 
 .hover\:bg-bleed:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(194 26 26 / var(--tw-bg-opacity));
+  background-color: rgb(0 255 255 / var(--tw-bg-opacity, 1));
 }
 
 .hover\:bg-ink:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(10 10 10 / var(--tw-bg-opacity));
+  background-color: rgb(232 232 240 / var(--tw-bg-opacity, 1));
 }
 
 .hover\:bg-ink\/5:hover {
-  background-color: rgb(10 10 10 / 0.05);
+  background-color: rgb(232 232 240 / 0.05);
 }
 
 .hover\:text-bleed:hover {
   --tw-text-opacity: 1;
-  color: rgb(194 26 26 / var(--tw-text-opacity));
+  color: rgb(0 255 255 / var(--tw-text-opacity, 1));
 }
 
 .hover\:text-ink:hover {
   --tw-text-opacity: 1;
-  color: rgb(10 10 10 / var(--tw-text-opacity));
+  color: rgb(232 232 240 / var(--tw-text-opacity, 1));
 }
 
 .hover\:text-paper:hover {
   --tw-text-opacity: 1;
-  color: rgb(236 231 220 / var(--tw-text-opacity));
+  color: rgb(10 0 20 / var(--tw-text-opacity, 1));
 }
 
 .hover\:underline:hover {
@@ -1605,7 +1790,7 @@ video {
 
 .focus\:border-bleed:focus {
   --tw-border-opacity: 1;
-  border-color: rgb(194 26 26 / var(--tw-border-opacity));
+  border-color: rgb(0 255 255 / var(--tw-border-opacity, 1));
 }
 
 .focus\:outline-none:focus {

@@ -1,4 +1,3 @@
-import importlib.util
 import os
 import threading
 import time as time_module
@@ -6,6 +5,7 @@ from datetime import datetime
 
 from models import db, Event, ScrapedEvent
 from utils import clean_genre_tokens, clean_ticket_url, resolve_canton
+from utils.scrapers import SCRAPERS
 
 LAST_SCRAPE_FILE = os.path.join('instance', 'last_scrape.txt')
 SCRAPE_INTERVAL_HOURS = 1
@@ -37,16 +37,6 @@ def get_progress():
     return dict(_scrape_progress)
 
 
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "scrape_events",
-        os.path.join(os.path.dirname(os.path.dirname(__file__)), "utils", "scrape_events.py"),
-    )
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def _get_known_urls():
     scraped_urls = {r.url for r in ScrapedEvent.query.with_entities(ScrapedEvent.url).all() if r.url}
     event_urls = {r.source_url for r in Event.query.with_entities(Event.source_url).filter(Event.source_url.isnot(None)).all()}
@@ -56,39 +46,49 @@ def _get_known_urls():
 def _scrape_and_import(app):
     global _scrape_running, _scrape_progress
     try:
-        scraper = _load_scraper()
-        get_sitemap_event_urls = scraper.get_sitemap_event_urls
-        get_petzi_event_urls = scraper.get_petzi_event_urls
-        parse_metalgigs_event = scraper.parse_metalgigs_event
-        parse_petzi_event = scraper.parse_petzi_event
         from scripts.import_scraped_events import parse_date, parse_time
 
-        _scrape_progress = {'total': 0, 'processed': 0, 'started_at': datetime.now().isoformat(), 'phase': 'Fetching sitemaps'}
+        _scrape_progress = {
+            'total': 0, 'processed': 0,
+            'started_at': datetime.now().isoformat(),
+            'phase': 'Discovering URLs',
+        }
 
-        mg_urls = get_sitemap_event_urls("https://metalgigs.ch/sitemap.xml", "/konzerte/")
-        petzi_urls = get_sitemap_event_urls("https://www.petzi.ch/en/sitemap.xml", "/en/events/")
-        if not petzi_urls:
-            petzi_urls = get_petzi_event_urls()
-
+        # Phase 1: ask each plugin for its URL list, dedup against the DB.
         with app.app_context():
             known_urls = _get_known_urls()
-        all_urls = [
-            ('metalgigs', url, parse_metalgigs_event) for url in mg_urls if url not in known_urls
-        ] + [
-            ('petzi', url, parse_petzi_event) for url in petzi_urls if url not in known_urls
-        ]
 
-        app.logger.info(f"Scrape: {len(mg_urls) + len(petzi_urls)} total URLs, {len(all_urls)} new after dedup")
-        _scrape_progress['total'] = len(all_urls)
+        pending: list = []  # list of (plugin, url)
+        for source_name, plugin in SCRAPERS.items():
+            try:
+                urls = plugin.get_event_urls()
+            except Exception:
+                app.logger.exception("Failed to fetch URL list for source=%s", source_name)
+                continue
+            new_urls = [u for u in urls if u and u not in known_urls]
+            app.logger.info(
+                "Scrape %s: %d total URLs, %d new after dedup",
+                source_name, len(urls), len(new_urls),
+            )
+            for url in new_urls:
+                pending.append((plugin, url))
+
+        _scrape_progress['total'] = len(pending)
         _scrape_progress['phase'] = 'Scraping events'
 
-        events = []
-        for _source, url, parser in all_urls:
-            parsed = parser(url)
+        # Phase 2: parse each pending event.
+        events: list = []
+        for plugin, url in pending:
+            try:
+                parsed = plugin.parse_event(url)
+            except Exception:
+                app.logger.exception("Parse failed for %s url=%s", plugin.SOURCE, url)
+                parsed = None
             if parsed:
                 events.append(parsed)
             _scrape_progress['processed'] += 1
 
+        # Phase 3: import to DB. Re-check known_urls in case a concurrent run added some.
         _scrape_progress['phase'] = 'Importing to database'
         with app.app_context():
             known_urls_now = _get_known_urls()
@@ -99,11 +99,6 @@ def _scrape_and_import(app):
                     continue
                 source = row.get('source')
                 raw_styles = row.get('styles') or ''
-                # petzi sitemap mixes concerts with theatre/workshop/club-night
-                # rows; the raw 'concert' token is the only signal, so filter
-                # on it before cleanup strips the token.
-                if source == 'petzi' and 'concert' not in raw_styles.lower():
-                    continue
                 region = resolve_canton(row.get('region') or '', row.get('city') or '')
                 cleaned_styles = ', '.join(clean_genre_tokens(raw_styles)) or None
                 cleaned_ticket_url = clean_ticket_url(row.get('ticket_url'), source)
@@ -132,7 +127,7 @@ def _scrape_and_import(app):
                 db.session.add(scraped)
                 count += 1
             db.session.commit()
-            app.logger.info(f"Scrape complete: imported {count} new events")
+            app.logger.info("Scrape complete: imported %d new events", count)
         set_last_scrape_time(datetime.now())
     except Exception:
         app.logger.exception("Scrape failed")
