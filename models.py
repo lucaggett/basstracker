@@ -160,6 +160,11 @@ class ScrapedEvent(db.Model):
     approved_at = db.Column(db.DateTime, nullable=True)
     approved_event_id = db.Column(db.Integer, db.ForeignKey('event.id'), nullable=True)
 
+    # Dismiss tracking — soft-delete from the queue UI without removing the row
+    # (URL-based dedup in services/scraper.py needs the row to skip re-insertion).
+    dismissed = db.Column(db.Boolean, nullable=False, default=False)
+    dismissed_at = db.Column(db.DateTime, nullable=True)
+
     # Metadata
     created_at = db.Column(db.DateTime, nullable=False, server_default=db.func.now())
 

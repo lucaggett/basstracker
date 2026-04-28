@@ -75,6 +75,12 @@
                     class="text-bleed hover:underline uppercase text-xs tracking-widest">{{ _('Approve') }}</button>
           </form>
           <span class="text-smudge mx-1">·</span>
+          <form method="post" action="{{ url_for('submissions.queue_dismiss', date_from=filter_date_from, date_to=filter_date_to, source=filter_source) }}" class="inline">
+            <input type="hidden" name="index" value="{{ loop.index0 }}">
+            <button type="submit"
+                    class="text-smudge hover:text-bleed hover:underline uppercase text-xs tracking-widest">{{ _('Delete') }}</button>
+          </form>
+          <span class="text-smudge mx-1">·</span>
           <button type="button" onclick="toggleEdit('edit-{{ loop.index0 }}')"
                   class="text-ink hover:text-bleed hover:underline uppercase text-xs tracking-widest">{{ _('Edit') }}</button>
         </td>

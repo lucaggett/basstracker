@@ -8,7 +8,7 @@ from utils import clean_genre_tokens, clean_ticket_url, resolve_canton
 from utils.scrapers import SCRAPERS
 
 LAST_SCRAPE_FILE = os.path.join('instance', 'last_scrape.txt')
-SCRAPE_INTERVAL_HOURS = 1
+SCRAPE_INTERVAL_HOURS = 72
 
 _scrape_lock = threading.Lock()
 _scrape_running = False

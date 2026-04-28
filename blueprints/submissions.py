@@ -30,6 +30,7 @@ def parse_scraped_events(date_from=None, date_to=None, source=None):
         date_to = now + relativedelta(months=2)
     q = ScrapedEvent.query.filter(
         ScrapedEvent.approved.is_(False),
+        ScrapedEvent.dismissed.is_(False),
         ScrapedEvent.start_date >= date_from,
         ScrapedEvent.start_date <= date_to,
     )
@@ -64,6 +65,39 @@ def parse_scraped_events(date_from=None, date_to=None, source=None):
         data['_scraped_id'] = rec.id
         events.append(data)
     return events
+
+
+@bp.route('/queue/dismiss', methods=['POST'])
+@login_required
+def queue_dismiss():
+    def _parse_date(key):
+        raw = request.args.get(key, '').strip()
+        try:
+            return datetime.strptime(raw, '%Y-%m-%d').date() if raw else None
+        except ValueError:
+            return None
+
+    events = parse_scraped_events(
+        date_from=_parse_date('date_from'),
+        date_to=_parse_date('date_to'),
+        source=(request.args.get('source', '').strip() or None),
+    )
+    redirect_args = {k: v for k, v in request.args.items()}
+    try:
+        idx = int(request.form.get('index'))
+        scraped_id = events[idx].get('_scraped_id')
+    except (ValueError, TypeError, IndexError):
+        flash(_('Invalid event selection.'))
+        return redirect(url_for('submissions.event_queue', **redirect_args))
+    rec = ScrapedEvent.query.get(scraped_id) if scraped_id else None
+    if rec:
+        rec.dismissed = True
+        rec.dismissed_at = datetime.now()
+        db.session.commit()
+        flash(_('Event removed from queue.'))
+    else:
+        flash(_('Event not found.'))
+    return redirect(url_for('submissions.event_queue', **redirect_args))
 
 
 @bp.route('/queue', methods=['GET', 'POST'])
