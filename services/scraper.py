@@ -1,3 +1,4 @@
+import json
 import os
 import threading
 import time as time_module
@@ -8,6 +9,7 @@ from utils import clean_genre_tokens, clean_ticket_url, resolve_canton
 from utils.scrapers import SCRAPERS
 
 LAST_SCRAPE_FILE = os.path.join('instance', 'last_scrape.txt')
+LAST_STATS_FILE = os.path.join('instance', 'last_scrape_stats.json')
 SCRAPE_INTERVAL_HOURS = 72
 
 _scrape_lock = threading.Lock()
@@ -29,6 +31,35 @@ def set_last_scrape_time(dt):
         f.write(dt.isoformat())
 
 
+def get_last_scrape_stats():
+    """Return per-source stats from the most recent run, or None if not yet run."""
+    try:
+        with open(LAST_STATS_FILE) as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError, json.JSONDecodeError):
+        return None
+
+
+def _save_stats(stats):
+    os.makedirs(os.path.dirname(LAST_STATS_FILE), exist_ok=True)
+    tmp = LAST_STATS_FILE + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(stats, f, indent=2)
+    os.replace(tmp, LAST_STATS_FILE)
+
+
+def _empty_source_stat():
+    return {
+        'discovery_ok': None,
+        'urls_found': 0,
+        'new_urls': 0,
+        'parse_attempts': 0,
+        'parse_errors': 0,
+        'imported': 0,
+        'errors': [],
+    }
+
+
 def is_running():
     return _scrape_running
 
@@ -45,12 +76,18 @@ def _get_known_urls():
 
 def _scrape_and_import(app):
     global _scrape_running, _scrape_progress
+    started_at = datetime.now()
+    stats = {
+        'started_at': started_at.isoformat(),
+        'finished_at': None,
+        'sources': {name: _empty_source_stat() for name in SCRAPERS},
+    }
     try:
         from scripts.import_scraped_events import parse_date, parse_time
 
         _scrape_progress = {
             'total': 0, 'processed': 0,
-            'started_at': datetime.now().isoformat(),
+            'started_at': started_at.isoformat(),
             'phase': 'Discovering URLs',
         }
 
@@ -60,12 +97,18 @@ def _scrape_and_import(app):
 
         pending: list = []  # list of (plugin, url)
         for source_name, plugin in SCRAPERS.items():
+            src = stats['sources'][source_name]
             try:
                 urls = plugin.get_event_urls()
-            except Exception:
+                src['discovery_ok'] = True
+            except Exception as e:
                 app.logger.exception("Failed to fetch URL list for source=%s", source_name)
+                src['discovery_ok'] = False
+                src['errors'].append({'phase': 'discovery', 'url': '', 'message': repr(e)[:300]})
                 continue
+            src['urls_found'] = len(urls)
             new_urls = [u for u in urls if u and u not in known_urls]
+            src['new_urls'] = len(new_urls)
             app.logger.info(
                 "Scrape %s: %d total URLs, %d new after dedup",
                 source_name, len(urls), len(new_urls),
@@ -79,13 +122,22 @@ def _scrape_and_import(app):
         # Phase 2: parse each pending event.
         events: list = []
         for plugin, url in pending:
+            src = stats['sources'][plugin.SOURCE]
+            src['parse_attempts'] += 1
             try:
                 parsed = plugin.parse_event(url)
-            except Exception:
+            except Exception as e:
                 app.logger.exception("Parse failed for %s url=%s", plugin.SOURCE, url)
                 parsed = None
+                src['parse_errors'] += 1
+                src['errors'].append({'phase': 'parse', 'url': url, 'message': repr(e)[:300]})
             if parsed:
                 events.append(parsed)
+            else:
+                # Returning None without raising counts as a soft parse miss.
+                if not src['errors'] or src['errors'][-1].get('url') != url:
+                    src['parse_errors'] += 1
+                    src['errors'].append({'phase': 'parse', 'url': url, 'message': 'parse_event returned None'})
             _scrape_progress['processed'] += 1
 
         # Phase 3: import to DB. Re-check known_urls in case a concurrent run added some.
@@ -125,13 +177,21 @@ def _scrape_and_import(app):
                     event_status=row.get('event_status'),
                 )
                 db.session.add(scraped)
+                if source in stats['sources']:
+                    stats['sources'][source]['imported'] += 1
                 count += 1
             db.session.commit()
             app.logger.info("Scrape complete: imported %d new events", count)
         set_last_scrape_time(datetime.now())
-    except Exception:
+    except Exception as e:
         app.logger.exception("Scrape failed")
+        stats.setdefault('fatal_error', repr(e)[:500])
     finally:
+        stats['finished_at'] = datetime.now().isoformat()
+        try:
+            _save_stats(stats)
+        except Exception:
+            app.logger.exception("Failed to persist scrape stats")
         with _scrape_lock:
             _scrape_running = False
 

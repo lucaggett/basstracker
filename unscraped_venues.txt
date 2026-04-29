@@ -1,0 +1,128 @@
+[1] Wix sites with hashed CSS classes
+    Wix renders events in heavily-obfuscated DOM with class names like
+    "comp-jxabc123" that change on every theme rebuild. A scraper would break
+    weekly. Doable only with a headless browser + visual matching.
+        - https://www.raed.li/
+        - https://www.dasviertel.ch/
+        - https://www.senkel.ch/events-2
+        - https://www.kulturhaus-helferei.ch/programm   (also: mostly theatre)
+        - http://www.villagedusoir.com/
+        - http://www.dasschwarzeschaf.ch/
+
+
+[2] JS-rendered SPAs (Webflow / Nuxt / Next / custom)
+    Server-side HTML contains an empty shell; events are fetched via XHR after
+    the page loads. Needs a headless browser (Playwright/Selenium).
+        - https://rotefabrik.ch/de/programm.html#/   (Vue + hash routing)
+        - http://www.umbo.wtf/                      (Webflow)
+        - http://nordstern.com/                     (Nuxt)
+        - https://www.elysia.ch/                    (Next.js)
+        - https://bassarcade.club/
+        - https://www.cabaretvoltaire.ch/           (no SSR'd events)
+
+
+[3] Aggregator-only / events delegated elsewhere
+    The "venue" page just links out to Eventfrog / Facebook / kalender.digital;
+    there's no on-site listing of upcoming events.
+        - https://www.localbassmovement.ch          (kalender.digital embed)
+        - https://www.eulachbass.ch                 (Facebook events)
+        - https://amenbass.ch/                      (booking, not a venue)
+        - https://www.sauvagemusique.ch/            (booking, not a venue)
+        - drumarmy.ch                               (booking, not a venue)
+        - https://www.parat.party/                  (festival aggregator)
+
+
+[4] Genres outside the bass-music remit
+    Sites are easy to scrape but the program is dominated by events that aren't relevant for the calendar and would add a lot of noise to the queue
+        - https://club04.ch/                        (hardtechno / trance)
+        - https://vegasclub.ch/                     (hip-hop, Ü30, charts)
+        - https://www.abc-culture.ch/event/         (cinema / theatre)
+        - https://www.jazzbaragge.ch/               (jazz jam sessions only)
+        - https://www.volkshaus-basel.ch/programm/  (jazz / world / comedy)
+        - https://www.kulturhaus-helferei.ch/       (theatre)
+
+[5] Site reachable but no public event listing
+    The site exists and renders, but there's no /programm, /agenda or events
+    page that is scrapeable - weird JS loaders or difficult formatting mostly
+        - http://www.kauzig.ch/
+        - https://binz39.ch/
+        - https://zentralwaescherei.space/
+        - https://espaceautogere.squat.net/
+        - http://lacour.club/                       (program page is empty)
+        - https://www.humbug.club/                  (only past events visible)
+        - https://www.kunsthallezurich.ch/de/akademie/kategorie/7259-ug-programm
+        - https://breakcore.info/breakcore-zurich/  (static curated link list)
+        - https://fuckparade.org/                   (manifesto/news, no events)
+
+
+[6] Image-flyer-only programs
+    Upcoming events are published exclusively as flyer images (Instagram-style
+    posts) without machine-readable text. Would require OCR.
+        - https://dead-end.ch/naechste-partys/
+
+
+[7] Anti-bot / blocked
+    Returns 4xx/5xx for non-browser clients or sits behind Cloudflare's
+    JS challenge.
+        - https://de.ra.co/                         (HTTP 403 to plain GET)
+
+
+[8] Site dead / domain change
+    Returns 404 or redirects to an unrelated host; no point in maintaining a
+    scraper.
+        - https://www.audioclub.ch/                 (redirects to svnws.ch)
+        - https://www.kinker.ch/                    (404 — site gone)
+
+
+[9] Per-event URL not exposed
+    A flat HTML table or carousel is rendered, but each event has no stable
+    detail-page URL of its own — every link points either at the same /programm
+    page or out to a third-party ticket vendor with a vendor-side ID. Dedup
+    against existing rows becomes unreliable.
+        - https://www.reitschule.ch/reitschule/     (flat table, synthetic IDs)
+
+
+[10] Large aggregators — separate tracking effort
+    These are ticket aggregators rather than venues. Scraping them means
+    pulling thousands of events across all genres, then filtering — a scope
+    different enough from per-venue scraping that it should be its own pass
+    (eventfrog already has a public API; petzi exposes a JSON endpoint).
+        - https://petzi.ch/
+        - https://eventfrog.ch/
+        - https://shotgun.live/
+        - https://dice.fm/
+        - https://www.sway.events/
+        - https://edmdancedirectory.com/
+        - https://www.festifeed.com/
+        - https://www.beatcalendar.com/
+        - https://www.bandsintown.com/
+        - https://www.songkick.com/
+        - https://www.jurrecords.ch/events          [already scraped]
+        - https://ubwg.ch/                          [already scraped]
+
+
+[11] Done
+        - https://www.kraftfeld.ch                  [already scraped]
+        - https://schneiderei-club.ch/events/       [already scraped]
+        - https://www.salzhaus.ch/                  [already scraped]
+        - http://www.exil.club/                     [already scraped]
+        - https://gaskessel.ch/programm/            [already scraped]
+        - https://isc-club.ch/                      [already scraped]
+        - https://neubad.org/veranstaltungen        [already scraped]
+        - https://sedel.ch/                         [already scraped]
+        - https://kraftfeld.ch                      [already scraped]
+        - https://www.rokklub.ch/                   [already scraped]
+        - https://www.schuur.ch/programm            [already scraped]
+        - https://www.plaza-zurich.ch/              [already scraped]
+        - https://kuppel-basel.ch/programm          [already scraped]
+        - https://www.kaschemme.ch/programm         [already scraped]
+        - https://club.badbonn.ch/program           [already scraped]
+        - https://ajz.ch/de-ch/chessu/programm/     [already scraped]
+        - https://kaffee-kind.ch/                   [already scraped]
+        - https://klubkegelbahn.ch/                 [already scraped]
+        - https://maexzuerich.com/                  [already scraped]
+        - https://ptrnet.ch/evenement/              [already scraped]
+        - https://www.cave12.org/                   [already scraped]
+        - https://www.kaserne-basel.ch/             [already scraped]
+
+

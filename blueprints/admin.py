@@ -3,17 +3,24 @@ import os
 from datetime import datetime, timedelta
 
 from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, send_file, url_for
-from sqlalchemy import func
+from sqlalchemy import case, func
 from werkzeug.utils import secure_filename
 
 from forms import DeleteEventForm, DeleteVenueForm, EventEditForm, VenueForm, get_canton_choices
-from models import db, Event, Venue, VenueAccessibility
+from models import db, Event, ScrapedEvent, Venue, VenueAccessibility
 from services.analytics import REPORT_PATH, TIMEFRAMES, generate_report
 from services.auth import admin_required
 from services.calendar_image import generate_weekly_calendar_image
 from services.i18n import gettext as _
-from services.scraper import SCRAPE_INTERVAL_HOURS, get_last_scrape_time, get_progress, is_running
+from services.scraper import (
+    SCRAPE_INTERVAL_HOURS,
+    get_last_scrape_stats,
+    get_last_scrape_time,
+    get_progress,
+    is_running,
+)
 from services.uploads import UPLOAD_FOLDER, allowed_file, validate_image_content
+from utils.scrapers import SCRAPERS
 
 bp = Blueprint('admin', __name__)
 
@@ -196,6 +203,92 @@ def generate_accessibility_link(venue_id):
     link = url_for('public.accessibility_form', token=venue.accessibility_token, _external=True)
     flash(link, 'accessibility_link')
     return redirect(url_for('admin.venues'))
+
+
+@bp.route('/admin/scrapers')
+@admin_required
+def scrapers_overview():
+    stats = get_last_scrape_stats() or {}
+    per_source_stats = stats.get('sources') or {}
+
+    # All-time DB counts per source.
+    db_rows = (
+        db.session.query(
+            ScrapedEvent.source,
+            func.count(ScrapedEvent.id).label('total'),
+            func.sum(case((ScrapedEvent.approved.is_(True), 1), else_=0)).label('approved'),
+            func.sum(case((ScrapedEvent.dismissed.is_(True), 1), else_=0)).label('dismissed'),
+            func.max(ScrapedEvent.created_at).label('latest_seen'),
+        )
+        .group_by(ScrapedEvent.source)
+        .all()
+    )
+    db_by_source = {r.source: r for r in db_rows}
+
+    rows = []
+    for name in sorted(SCRAPERS.keys()):
+        run = per_source_stats.get(name) or {}
+        db_row = db_by_source.get(name)
+        total = int(db_row.total) if db_row else 0
+        approved = int(db_row.approved or 0) if db_row else 0
+        dismissed = int(db_row.dismissed or 0) if db_row else 0
+        pending = max(total - approved - dismissed, 0)
+        latest_seen = db_row.latest_seen if db_row else None
+
+        discovery_ok = run.get('discovery_ok')
+        urls_found = int(run.get('urls_found') or 0)
+        new_urls = int(run.get('new_urls') or 0)
+        parse_errors = int(run.get('parse_errors') or 0)
+        imported = int(run.get('imported') or 0)
+        errors = run.get('errors') or []
+
+        if discovery_ok is False:
+            status = 'discovery_failed'
+        elif discovery_ok is None:
+            status = 'no_data'
+        elif urls_found == 0:
+            status = 'no_events'
+        elif parse_errors:
+            status = 'partial'
+        else:
+            status = 'ok'
+
+        rows.append({
+            'name': name,
+            'status': status,
+            'discovery_ok': discovery_ok,
+            'urls_found': urls_found,
+            'new_urls': new_urls,
+            'parse_errors': parse_errors,
+            'imported': imported,
+            'errors': errors,
+            'total': total,
+            'pending': pending,
+            'approved': approved,
+            'dismissed': dismissed,
+            'latest_seen': latest_seen,
+        })
+
+    started_at = stats.get('started_at')
+    finished_at = stats.get('finished_at')
+    fatal_error = stats.get('fatal_error')
+
+    def _fmt_iso(value):
+        if not value:
+            return None
+        try:
+            return datetime.fromisoformat(value)
+        except ValueError:
+            return None
+
+    return render_template(
+        'scrapers.html',
+        rows=rows,
+        run_started_at=_fmt_iso(started_at),
+        run_finished_at=_fmt_iso(finished_at),
+        fatal_error=fatal_error,
+        total_sources=len(SCRAPERS),
+    )
 
 
 @bp.route('/admin/scrape-status')

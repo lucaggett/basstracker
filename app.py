@@ -2,9 +2,9 @@ import os
 from datetime import timedelta
 
 from dotenv import load_dotenv
-from flask import Flask, g, render_template
+from flask import Flask, g, render_template, session
 
-from models import db
+from models import db, Submitter
 from services.i18n import (
     DEFAULT_LOCALE,
     SUPPORTED_LOCALES,
@@ -66,6 +66,18 @@ def _bind_locale_to_g():
 @app.context_processor
 def _inject_locale():
     return {'current_locale': getattr(g, 'locale', DEFAULT_LOCALE)}
+
+
+@app.context_processor
+def _inject_current_user():
+    user_id = session.get('user_id')
+    if not user_id:
+        return {'current_user': None, 'is_admin': False}
+    user = getattr(g, '_current_user', None)
+    if user is None:
+        user = db.session.get(Submitter, user_id)
+        g._current_user = user
+    return {'current_user': user, 'is_admin': bool(user and user.is_admin)}
 
 
 @app.errorhandler(404)

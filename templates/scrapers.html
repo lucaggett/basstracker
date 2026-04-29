@@ -1,0 +1,120 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}{{ _('Scrapers') }} · basstracker.site{% endblock %}
+
+{% block content %}
+<header class="mb-6 flex items-end justify-between">
+  <div>
+    <p class="text-xs uppercase tracking-widest text-smudge">{{ _('Admin console') }}</p>
+    <h1 class="font-richEatin text-4xl mis-reg leading-none">{{ _('SCRAPER OVERVIEW') }}</h1>
+  </div>
+  <p class="text-xs text-smudge">{{ total_sources }} {{ _('sources registered') }}</p>
+</header>
+
+<section class="border-2 border-ink bg-paper p-4 mb-6 text-xs">
+  {% if run_started_at %}
+    <div class="flex flex-wrap gap-x-6 gap-y-1">
+      <span class="text-smudge">{{ _('Last run started:') }}
+        <span class="font-bold text-ink">{{ run_started_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+      </span>
+      {% if run_finished_at %}
+      <span class="text-smudge">{{ _('Finished:') }}
+        <span class="font-bold text-ink">{{ run_finished_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+        <span class="text-smudge/70">
+          ({{ ((run_finished_at - run_started_at).total_seconds() | int) }}s)
+        </span>
+      </span>
+      {% else %}
+      <span class="text-smudge italic">{{ _('Run did not finish — see logs') }}</span>
+      {% endif %}
+    </div>
+    {% if fatal_error %}
+    <div class="mt-2 border-2 border-bleed bg-paper p-2 text-bleed">
+      <strong class="uppercase tracking-widest">{{ _('Fatal error:') }}</strong>
+      <code class="break-all">{{ fatal_error }}</code>
+    </div>
+    {% endif %}
+  {% else %}
+    <p class="text-smudge italic">{{ _('No scrape has run yet — stats will appear after the first run completes.') }}</p>
+  {% endif %}
+</section>
+
+<div class="overflow-x-auto border-2 border-ink">
+  <table class="min-w-full text-sm">
+    <thead class="bg-ink text-paper uppercase tracking-widest text-xs">
+      <tr>
+        <th class="px-3 py-2 text-left">{{ _('Source') }}</th>
+        <th class="px-3 py-2 text-left">{{ _('Status') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('URLs found') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('New') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('Imported') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('Errors') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('All-time') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('Pending') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('Approved') }}</th>
+        <th class="px-3 py-2 text-right">{{ _('Dismissed') }}</th>
+        <th class="px-3 py-2 text-left">{{ _('Latest') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr class="border-t border-ink/30 align-top {% if r.status in ('discovery_failed', 'partial') %}bg-bleed/5{% endif %}">
+        <td class="px-3 py-2 font-mono">{{ r.name }}</td>
+        <td class="px-3 py-2">
+          {% if r.status == 'ok' %}
+            <span class="inline-block px-2 py-0.5 border border-ink text-xs uppercase tracking-widest">OK</span>
+          {% elif r.status == 'partial' %}
+            <span class="inline-block px-2 py-0.5 border-2 border-bleed text-bleed text-xs uppercase tracking-widest">{{ _('Partial') }}</span>
+          {% elif r.status == 'discovery_failed' %}
+            <span class="inline-block px-2 py-0.5 border-2 border-bleed bg-bleed text-paper text-xs uppercase tracking-widest">{{ _('Failed') }}</span>
+          {% elif r.status == 'no_events' %}
+            <span class="inline-block px-2 py-0.5 border border-smudge text-smudge text-xs uppercase tracking-widest">{{ _('No events') }}</span>
+          {% else %}
+            <span class="inline-block px-2 py-0.5 border border-smudge text-smudge text-xs uppercase tracking-widest">{{ _('No data') }}</span>
+          {% endif %}
+        </td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.urls_found }}</td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.new_urls }}</td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.imported }}</td>
+        <td class="px-3 py-2 text-right tabular-nums {% if r.parse_errors %}text-bleed font-bold{% endif %}">{{ r.parse_errors }}</td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.total }}</td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.pending }}</td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.approved }}</td>
+        <td class="px-3 py-2 text-right tabular-nums">{{ r.dismissed }}</td>
+        <td class="px-3 py-2 text-xs text-smudge whitespace-nowrap">
+          {% if r.latest_seen %}{{ r.latest_seen.strftime('%Y-%m-%d %H:%M') }}{% else %}—{% endif %}
+        </td>
+      </tr>
+      {% if r.errors %}
+      <tr class="border-t border-ink/10 bg-paper">
+        <td></td>
+        <td colspan="10" class="px-3 py-2 text-xs">
+          <details>
+            <summary class="cursor-pointer text-smudge hover:text-ink">
+              {{ _('Show %(n)d error(s)', n=r.errors|length) }}
+            </summary>
+            <ul class="mt-2 space-y-1">
+              {% for err in r.errors[:20] %}
+              <li class="font-mono text-xs text-bleed break-all">
+                <span class="text-smudge">[{{ err.phase }}]</span>
+                {% if err.url %}<a href="{{ err.url }}" target="_blank" class="underline hover:text-ink">{{ err.url }}</a> — {% endif %}
+                {{ err.message }}
+              </li>
+              {% endfor %}
+              {% if r.errors|length > 20 %}
+              <li class="text-smudge italic">{{ _('… and %(n)d more', n=r.errors|length - 20) }}</li>
+              {% endif %}
+            </ul>
+          </details>
+        </td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="mt-4 text-xs text-smudge">
+  {{ _('Stats reflect the most recent scheduled scrape. URLs found = listing yielded that many candidates; new = after dedup against existing rows; imported = inserted into the queue; errors = failures during parse phase.') }}
+</p>
+{% endblock %}

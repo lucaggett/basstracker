@@ -13,18 +13,28 @@ from . import (
     badbonn,
     cave12,
     exil,
+    friedasbuexe,
     gaskessel,
+    hiveclub,
     isc,
+    jurrecords,
+    kaffee_kind,
     kaschemme,
     kaserne_basel,
+    klubkegelbahn,
     kraftfeld,
     kuppel,
+    maexzuerich,
+    moods,
     neubad,
     plaza,
+    ptrnet,
+    rokklub,
     salzhaus,
     schneiderei,
     schuur,
     sedel,
+    supermarket,
     ubwg,
 )
 
@@ -33,6 +43,9 @@ SCRAPERS = {m.SOURCE: m for m in (
     exil, kraftfeld, kaschemme, schuur, kuppel, isc,
     gaskessel, schneiderei, kaserne_basel, cave12,
     sedel, badbonn, neubad, plaza, ajz,
+    kaffee_kind, klubkegelbahn, maexzuerich, rokklub,
+    moods, jurrecords, ptrnet,
+    supermarket, friedasbuexe, hiveclub,
 )}
 
 __all__ = ["SCRAPERS"]
